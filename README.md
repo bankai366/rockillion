@@ -1,5 +1,5 @@
 # rockillion
-Rockillion is a daily, single-player trivia game inspired by Krillion and World, centered around the 2027 Science Olympiad Rocks and Minerals specimen list. Players are presented with seven free-response questions each day, covering specimen identification, physical properties, mineral chemistry, geological formation, classification, and other related topics.
+Rockillion is a daily, single-player trivia game inspired by Krillion and Wordle, centered around the 2027 Science Olympiad Rocks and Minerals specimen list. Players are presented with seven free-response questions each day, covering specimen identification, physical properties, mineral chemistry, geological formation, classification, and other related topics.
 
 Each question has a predefined list of accepted answers, with alternative names and spellings supported. Answers are assigned to one of five rarity-based scoring categories: Dirt (+10), Quartz (+25), Garnet (+50), Diamond (+85), and Rockillion (+100). More obscure answers earn more points.
 
