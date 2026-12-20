@@ -1,1 +1,9 @@
-
+{
+  "categories": [
+    {"name": "Dirt", "points": 10},
+    {"name": "Quartz", "points": 25},
+    {"name": "Fluorite", "points": 50},
+    {"name": "Diamond", "points": 85},
+    {"name": "Rockillion", "points": 100}
+  ]
+}
