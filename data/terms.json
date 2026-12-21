@@ -1,1181 +1,1263 @@
 {
- "terms": [
-  {
-   "name": "Ulexite",
-   "aliases": [],
-   "types": [
-    "mineral"
-   ],
-   "level": "regional"
-  },
-  {
-   "name": "Aragonite",
-   "aliases": [],
-   "types": [
-    "mineral"
-   ],
-   "level": "regional"
-  },
-  {
-   "name": "Azurite",
-   "aliases": [],
-   "types": [
-    "mineral"
-   ],
-   "level": "regional"
-  },
-  {
-   "name": "Calcite",
-   "aliases": [],
-   "types": [
-    "mineral"
-   ],
-   "level": "regional"
-  },
-  {
-   "name": "Dolomite",
-   "aliases": [],
-   "types": [
-    "mineral"
-   ],
-   "level": "regional"
-  },
-  {
-   "name": "Malachite",
-   "aliases": [],
-   "types": [
-    "mineral"
-   ],
-   "level": "regional"
-  },
-  {
-   "name": "Magnesite",
-   "aliases": [],
-   "types": [
-    "mineral"
-   ],
-   "level": "state"
-  },
-  {
-   "name": "Rhodochrosite",
-   "aliases": [],
-   "types": [
-    "mineral"
-   ],
-   "level": "state"
-  },
-  {
-   "name": "Siderite",
-   "aliases": [],
-   "types": [
-    "mineral"
-   ],
-   "level": "state"
-  },
-  {
-   "name": "Copper",
-   "aliases": [],
-   "types": [
-    "mineral"
-   ],
-   "level": "regional"
-  },
-  {
-   "name": "Diamond",
-   "aliases": [],
-   "types": [
-    "mineral"
-   ],
-   "level": "regional"
-  },
-  {
-   "name": "Gold",
-   "aliases": [],
-   "types": [
-    "mineral"
-   ],
-   "level": "regional"
-  },
-  {
-   "name": "Graphite",
-   "aliases": [],
-   "types": [
-    "mineral"
-   ],
-   "level": "regional"
-  },
-  {
-   "name": "Silver",
-   "aliases": [],
-   "types": [
-    "mineral"
-   ],
-   "level": "regional"
-  },
-  {
-   "name": "Sulfur",
-   "aliases": [
-    "Sulphur"
-   ],
-   "types": [
-    "mineral"
-   ],
-   "level": "regional"
-  },
-  {
-   "name": "Fluorite",
-   "aliases": [],
-   "types": [
-    "mineral"
-   ],
-   "level": "regional"
-  },
-  {
-   "name": "Halite",
-   "aliases": [
-    "Rock Salt"
-   ],
-   "types": [
-    "mineral",
-    "sedimentary"
-   ],
-   "level": "regional"
-  },
-  {
-   "name": "Corundum",
-   "aliases": [],
-   "types": [
-    "mineral"
-   ],
-   "level": "regional"
-  },
-  {
-   "name": "Goethite",
-   "aliases": [
-    "Limonite"
-   ],
-   "types": [
-    "mineral"
-   ],
-   "level": "regional"
-  },
-  {
-   "name": "Hematite",
-   "aliases": [],
-   "types": [
-    "mineral"
-   ],
-   "level": "regional"
-  },
-  {
-   "name": "Magnetite",
-   "aliases": [],
-   "types": [
-    "mineral"
-   ],
-   "level": "regional"
-  },
-  {
-   "name": "Pyrolusite",
-   "aliases": [],
-   "types": [
-    "mineral"
-   ],
-   "level": "state"
-  },
-  {
-   "name": "Rutile",
-   "aliases": [],
-   "types": [
-    "mineral"
-   ],
-   "level": "state"
-  },
-  {
-   "name": "Zincite",
-   "aliases": [],
-   "types": [
-    "mineral"
-   ],
-   "level": "state"
-  },
-  {
-   "name": "Turquoise",
-   "aliases": [],
-   "types": [
-    "mineral"
-   ],
-   "level": "state"
-  },
-  {
-   "name": "Fluorapatite",
-   "aliases": [],
-   "types": [
-    "mineral"
-   ],
-   "level": "regional"
-  },
-  {
-   "name": "Pyromorphite",
-   "aliases": [],
-   "types": [
-    "mineral"
-   ],
-   "level": "state"
-  },
-  {
-   "name": "Vanadinite",
-   "aliases": [],
-   "types": [
-    "mineral"
-   ],
-   "level": "state"
-  },
-  {
-   "name": "Barite",
-   "aliases": [],
-   "types": [
-    "mineral"
-   ],
-   "level": "regional"
-  },
-  {
-   "name": "Celestite",
-   "aliases": [
-    "Celestine"
-   ],
-   "types": [
-    "mineral"
-   ],
-   "level": "regional"
-  },
-  {
-   "name": "Gypsum",
-   "aliases": [
-    "Rock Gypsum"
-   ],
-   "types": [
-    "mineral",
-    "sedimentary"
-   ],
-   "level": "regional"
-  },
-  {
-   "name": "Alabaster",
-   "aliases": [],
-   "types": [
-    "mineral"
-   ],
-   "level": "regional"
-  },
-  {
-   "name": "Satin Spar",
-   "aliases": [],
-   "types": [
-    "mineral"
-   ],
-   "level": "regional"
-  },
-  {
-   "name": "Selenite",
-   "aliases": [],
-   "types": [
-    "mineral"
-   ],
-   "level": "regional"
-  },
-  {
-   "name": "Bornite",
-   "aliases": [],
-   "types": [
-    "mineral"
-   ],
-   "level": "state"
-  },
-  {
-   "name": "Chalcopyrite",
-   "aliases": [],
-   "types": [
-    "mineral"
-   ],
-   "level": "regional"
-  },
-  {
-   "name": "Galena",
-   "aliases": [],
-   "types": [
-    "mineral"
-   ],
-   "level": "regional"
-  },
-  {
-   "name": "Pyrite",
-   "aliases": [],
-   "types": [
-    "mineral"
-   ],
-   "level": "regional"
-  },
-  {
-   "name": "Sphalerite",
-   "aliases": [],
-   "types": [
-    "mineral"
-   ],
-   "level": "regional"
-  },
-  {
-   "name": "Stibnite",
-   "aliases": [],
-   "types": [
-    "mineral"
-   ],
-   "level": "state"
-  },
-  {
-   "name": "Actinolite",
-   "aliases": [],
-   "types": [
-    "mineral"
-   ],
-   "level": "state"
-  },
-  {
-   "name": "Hornblende",
-   "aliases": [],
-   "types": [
-    "mineral"
-   ],
-   "level": "regional"
-  },
-  {
-   "name": "Tremolite",
-   "aliases": [],
-   "types": [
-    "mineral"
-   ],
-   "level": "state"
-  },
-  {
-   "name": "Apophyllite",
-   "aliases": [],
-   "types": [
-    "mineral"
-   ],
-   "level": "state"
-  },
-  {
-   "name": "Beryl",
-   "aliases": [],
-   "types": [
-    "mineral"
-   ],
-   "level": "regional"
-  },
-  {
-   "name": "Chrysocolla",
-   "aliases": [],
-   "types": [
-    "mineral"
-   ],
-   "level": "state"
-  },
-  {
-   "name": "Dioptase",
-   "aliases": [],
-   "types": [
-    "mineral"
-   ],
-   "level": "state"
-  },
-  {
-   "name": "Epidote",
-   "aliases": [],
-   "types": [
-    "mineral"
-   ],
-   "level": "regional"
-  },
-  {
-   "name": "Albite",
-   "aliases": [],
-   "types": [
-    "mineral"
-   ],
-   "level": "regional"
-  },
-  {
-   "name": "Labradorite",
-   "aliases": [],
-   "types": [
-    "mineral"
-   ],
-   "level": "regional"
-  },
-  {
-   "name": "Amazonite",
-   "aliases": [],
-   "types": [
-    "mineral"
-   ],
-   "level": "regional"
-  },
-  {
-   "name": "Orthoclase",
-   "aliases": [],
-   "types": [
-    "mineral"
-   ],
-   "level": "regional"
-  },
-  {
-   "name": "Microcline",
-   "aliases": [],
-   "types": [
-    "mineral"
-   ],
-   "level": "regional"
-  },
-  {
-   "name": "Potassium Feldspar",
-   "aliases": [
-    "K-Feldspar"
-   ],
-   "types": [
-    "mineral"
-   ],
-   "level": "regional"
-  },
-  {
-   "name": "Almandine",
-   "aliases": [],
-   "types": [
-    "mineral"
-   ],
-   "level": "regional"
-  },
-  {
-   "name": "Grossular",
-   "aliases": [],
-   "types": [
-    "mineral"
-   ],
-   "level": "regional"
-  },
-  {
-   "name": "Kaolinite",
-   "aliases": [],
-   "types": [
-    "mineral"
-   ],
-   "level": "regional"
-  },
-  {
-   "name": "Kyanite",
-   "aliases": [],
-   "types": [
-    "mineral"
-   ],
-   "level": "regional"
-  },
-  {
-   "name": "Biotite",
-   "aliases": [],
-   "types": [
-    "mineral"
-   ],
-   "level": "regional"
-  },
-  {
-   "name": "Lepidolite",
-   "aliases": [],
-   "types": [
-    "mineral"
-   ],
-   "level": "state"
-  },
-  {
-   "name": "Muscovite",
-   "aliases": [],
-   "types": [
-    "mineral"
-   ],
-   "level": "regional"
-  },
-  {
-   "name": "Olivine",
-   "aliases": [],
-   "types": [
-    "mineral"
-   ],
-   "level": "regional"
-  },
-  {
-   "name": "Prehnite",
-   "aliases": [],
-   "types": [
-    "mineral"
-   ],
-   "level": "state"
-  },
-  {
-   "name": "Augite",
-   "aliases": [],
-   "types": [
-    "mineral"
-   ],
-   "level": "regional"
-  },
-  {
-   "name": "Rhodonite",
-   "aliases": [],
-   "types": [
-    "mineral"
-   ],
-   "level": "state"
-  },
-  {
-   "name": "Spodumene",
-   "aliases": [],
-   "types": [
-    "mineral"
-   ],
-   "level": "state"
-  },
-  {
-   "name": "Aventurine",
-   "aliases": [],
-   "types": [
-    "mineral"
-   ],
-   "level": "regional"
-  },
-  {
-   "name": "Agate",
-   "aliases": [
-    "Chalcedony"
-   ],
-   "types": [
-    "mineral"
-   ],
-   "level": "regional"
-  },
-  {
-   "name": "Amethyst",
-   "aliases": [],
-   "types": [
-    "mineral"
-   ],
-   "level": "regional"
-  },
-  {
-   "name": "Citrine",
-   "aliases": [],
-   "types": [
-    "mineral"
-   ],
-   "level": "regional"
-  },
-  {
-   "name": "Jasper",
-   "aliases": [],
-   "types": [
-    "mineral"
-   ],
-   "level": "state"
-  },
-  {
-   "name": "Milky Quartz",
-   "aliases": [],
-   "types": [
-    "mineral"
-   ],
-   "level": "regional"
-  },
-  {
-   "name": "Opal",
-   "aliases": [],
-   "types": [
-    "mineral"
-   ],
-   "level": "regional"
-  },
-  {
-   "name": "Rock Crystal",
-   "aliases": [],
-   "types": [
-    "mineral"
-   ],
-   "level": "regional"
-  },
-  {
-   "name": "Rose Quartz",
-   "aliases": [],
-   "types": [
-    "mineral"
-   ],
-   "level": "regional"
-  },
-  {
-   "name": "Smoky Quartz",
-   "aliases": [],
-   "types": [
-    "mineral"
-   ],
-   "level": "state"
-  },
-  {
-   "name": "Tiger's Eye",
-   "aliases": [
-    "Tigers Eye",
-    "Tiger Eye"
-   ],
-   "types": [
-    "mineral"
-   ],
-   "level": "state"
-  },
-  {
-   "name": "Sodalite",
-   "aliases": [],
-   "types": [
-    "mineral"
-   ],
-   "level": "regional"
-  },
-  {
-   "name": "Staurolite",
-   "aliases": [],
-   "types": [
-    "mineral"
-   ],
-   "level": "regional"
-  },
-  {
-   "name": "Stilbite",
-   "aliases": [],
-   "types": [
-    "mineral"
-   ],
-   "level": "state"
-  },
-  {
-   "name": "Talc",
-   "aliases": [],
-   "types": [
-    "mineral"
-   ],
-   "level": "regional"
-  },
-  {
-   "name": "Topaz",
-   "aliases": [],
-   "types": [
-    "mineral"
-   ],
-   "level": "regional"
-  },
-  {
-   "name": "Tourmaline",
-   "aliases": [],
-   "types": [
-    "mineral"
-   ],
-   "level": "regional"
-  },
-  {
-   "name": "Willemite",
-   "aliases": [],
-   "types": [
-    "mineral"
-   ],
-   "level": "state"
-  },
-  {
-   "name": "Wollastonite",
-   "aliases": [],
-   "types": [
-    "mineral"
-   ],
-   "level": "state"
-  },
-  {
-   "name": "Zircon",
-   "aliases": [],
-   "types": [
-    "mineral"
-   ],
-   "level": "state"
-  },
-  {
-   "name": "Andesite",
-   "aliases": [],
-   "types": [
-    "igneous"
-   ],
-   "level": "regional"
-  },
-  {
-   "name": "Basalt",
-   "aliases": [],
-   "types": [
-    "igneous"
-   ],
-   "level": "regional"
-  },
-  {
-   "name": "Diorite",
-   "aliases": [],
-   "types": [
-    "igneous"
-   ],
-   "level": "regional"
-  },
-  {
-   "name": "Gabbro",
-   "aliases": [],
-   "types": [
-    "igneous"
-   ],
-   "level": "regional"
-  },
-  {
-   "name": "Granite",
-   "aliases": [],
-   "types": [
-    "igneous"
-   ],
-   "level": "regional"
-  },
-  {
-   "name": "Obsidian",
-   "aliases": [],
-   "types": [
-    "igneous"
-   ],
-   "level": "regional"
-  },
-  {
-   "name": "Pegmatite",
-   "aliases": [],
-   "types": [
-    "igneous"
-   ],
-   "level": "regional"
-  },
-  {
-   "name": "Peridotite",
-   "aliases": [],
-   "types": [
-    "igneous"
-   ],
-   "level": "regional"
-  },
-  {
-   "name": "Pumice",
-   "aliases": [],
-   "types": [
-    "igneous"
-   ],
-   "level": "regional"
-  },
-  {
-   "name": "Rhyolite",
-   "aliases": [],
-   "types": [
-    "igneous"
-   ],
-   "level": "regional"
-  },
-  {
-   "name": "Scoria",
-   "aliases": [],
-   "types": [
-    "igneous"
-   ],
-   "level": "regional"
-  },
-  {
-   "name": "Syenite",
-   "aliases": [],
-   "types": [
-    "igneous"
-   ],
-   "level": "state"
-  },
-  {
-   "name": "Tuff",
-   "aliases": [],
-   "types": [
-    "igneous"
-   ],
-   "level": "state"
-  },
-  {
-   "name": "Tuff Breccia",
-   "aliases": [],
-   "types": [
-    "igneous"
-   ],
-   "level": "state"
-  },
-  {
-   "name": "Banded Iron Formation",
-   "aliases": [
-    "BIF"
-   ],
-   "types": [
-    "sedimentary"
-   ],
-   "level": "regional"
-  },
-  {
-   "name": "Bauxite",
-   "aliases": [],
-   "types": [
-    "sedimentary"
-   ],
-   "level": "regional"
-  },
-  {
-   "name": "Breccia",
-   "aliases": [],
-   "types": [
-    "sedimentary"
-   ],
-   "level": "regional"
-  },
-  {
-   "name": "Chert",
-   "aliases": [
-    "Flint"
-   ],
-   "types": [
-    "sedimentary"
-   ],
-   "level": "regional"
-  },
-  {
-   "name": "Conglomerate",
-   "aliases": [],
-   "types": [
-    "sedimentary"
-   ],
-   "level": "regional"
-  },
-  {
-   "name": "Diatomite",
-   "aliases": [],
-   "types": [
-    "sedimentary"
-   ],
-   "level": "state"
-  },
-  {
-   "name": "Dolostone",
-   "aliases": [],
-   "types": [
-    "sedimentary"
-   ],
-   "level": "regional"
-  },
-  {
-   "name": "Shale",
-   "aliases": [],
-   "types": [
-    "sedimentary"
-   ],
-   "level": "regional"
-  },
-  {
-   "name": "Anthracite",
-   "aliases": [],
-   "types": [
-    "sedimentary"
-   ],
-   "level": "regional"
-  },
-  {
-   "name": "Bituminous",
-   "aliases": [
-    "Bituminous Coal"
-   ],
-   "types": [
-    "sedimentary"
-   ],
-   "level": "regional"
-  },
-  {
-   "name": "Lignite",
-   "aliases": [],
-   "types": [
-    "sedimentary"
-   ],
-   "level": "regional"
-  },
-  {
-   "name": "Chalk",
-   "aliases": [],
-   "types": [
-    "sedimentary"
-   ],
-   "level": "regional"
-  },
-  {
-   "name": "Coquina",
-   "aliases": [],
-   "types": [
-    "sedimentary"
-   ],
-   "level": "regional"
-  },
-  {
-   "name": "Fossil Limestone",
-   "aliases": [],
-   "types": [
-    "sedimentary"
-   ],
-   "level": "regional"
-  },
-  {
-   "name": "Oolitic Limestone",
-   "aliases": [],
-   "types": [
-    "sedimentary"
-   ],
-   "level": "regional"
-  },
-  {
-   "name": "Travertine",
-   "aliases": [],
-   "types": [
-    "sedimentary"
-   ],
-   "level": "regional"
-  },
-  {
-   "name": "Arkose",
-   "aliases": [],
-   "types": [
-    "sedimentary"
-   ],
-   "level": "regional"
-  },
-  {
-   "name": "Greywacke",
-   "aliases": [
-    "Graywacke"
-   ],
-   "types": [
-    "sedimentary"
-   ],
-   "level": "state"
-  },
-  {
-   "name": "Quartz Sandstone",
-   "aliases": [],
-   "types": [
-    "sedimentary"
-   ],
-   "level": "regional"
-  },
-  {
-   "name": "Amphibolite",
-   "aliases": [],
-   "types": [
-    "metamorphic"
-   ],
-   "level": "state"
-  },
-  {
-   "name": "Gneiss",
-   "aliases": [],
-   "types": [
-    "metamorphic"
-   ],
-   "level": "regional"
-  },
-  {
-   "name": "Marble",
-   "aliases": [],
-   "types": [
-    "metamorphic"
-   ],
-   "level": "regional"
-  },
-  {
-   "name": "Phyllite",
-   "aliases": [],
-   "types": [
-    "metamorphic"
-   ],
-   "level": "regional"
-  },
-  {
-   "name": "Quartzite",
-   "aliases": [],
-   "types": [
-    "metamorphic"
-   ],
-   "level": "regional"
-  },
-  {
-   "name": "Garnet Schist",
-   "aliases": [],
-   "types": [
-    "metamorphic"
-   ],
-   "level": "regional"
-  },
-  {
-   "name": "Mica Schist",
-   "aliases": [],
-   "types": [
-    "metamorphic"
-   ],
-   "level": "regional"
-  },
-  {
-   "name": "Talc Schist",
-   "aliases": [
-    "Soapstone"
-   ],
-   "types": [
-    "metamorphic"
-   ],
-   "level": "state"
-  },
-  {
-   "name": "Serpentinite",
-   "aliases": [],
-   "types": [
-    "metamorphic"
-   ],
-   "level": "state"
-  },
-  {
-   "name": "Slate",
-   "aliases": [],
-   "types": [
-    "metamorphic"
-   ],
-   "level": "regional"
-  },
-  {
-   "name": "Schist",
-   "aliases": [],
-   "types": [
-    "concept"
-   ],
-   "level": "regional"
-  },
-  {
-   "name": "Greenschist",
-   "aliases": [],
-   "types": [
-    "concept"
-   ],
-   "level": "regional"
-  },
-  {
-   "name": "Blueschist",
-   "aliases": [],
-   "types": [
-    "concept"
-   ],
-   "level": "regional"
-  },
-  {
-   "name": "Eclogite",
-   "aliases": [],
-   "types": [
-    "concept"
-   ],
-   "level": "regional"
-  },
-  {
-   "name": "Hornfels",
-   "aliases": [],
-   "types": [
-    "concept"
-   ],
-   "level": "regional"
-  },
-  {
-   "name": "Granulite",
-   "aliases": [],
-   "types": [
-    "concept"
-   ],
-   "level": "regional"
-  },
-  {
-   "name": "Zeolite",
-   "aliases": [],
-   "types": [
-    "concept"
-   ],
-   "level": "regional"
-  },
-  {
-   "name": "Ripple Marks",
-   "aliases": [
-    "Ripples"
-   ],
-   "types": [
-    "concept"
-   ],
-   "level": "regional"
-  },
-  {
-   "name": "Mud Cracks",
-   "aliases": [
-    "Mudcracks"
-   ],
-   "types": [
-    "concept"
-   ],
-   "level": "regional"
-  },
-  {
-   "name": "Crossbedding",
-   "aliases": [
-    "Cross Bedding",
-    "Cross-bedding"
-   ],
-   "types": [
-    "concept"
-   ],
-   "level": "regional"
-  },
-  {
-   "name": "Graded Bedding",
-   "aliases": [],
-   "types": [
-    "concept"
-   ],
-   "level": "regional"
-  },
-  {
-   "name": "Plane Bedding",
-   "aliases": [
-    "Planar Bedding"
-   ],
-   "types": [
-    "concept"
-   ],
-   "level": "regional"
-  },
-  {
-   "name": "Fossil Tracks",
-   "aliases": [
-    "Tracks and Trails",
-    "Trace Fossils"
-   ],
-   "types": [
-    "concept"
-   ],
-   "level": "regional"
-  }
- ]
+  "terms": [
+    {
+      "name": "Ulexite",
+      "aliases": [],
+      "types": [
+        "mineral"
+      ],
+      "level": "regional"
+    },
+    {
+      "name": "Aragonite",
+      "aliases": [],
+      "types": [
+        "mineral"
+      ],
+      "level": "regional"
+    },
+    {
+      "name": "Azurite",
+      "aliases": [],
+      "types": [
+        "mineral"
+      ],
+      "level": "regional"
+    },
+    {
+      "name": "Calcite",
+      "aliases": [],
+      "types": [
+        "mineral"
+      ],
+      "level": "regional"
+    },
+    {
+      "name": "Dolomite",
+      "aliases": [],
+      "types": [
+        "mineral"
+      ],
+      "level": "regional"
+    },
+    {
+      "name": "Malachite",
+      "aliases": [],
+      "types": [
+        "mineral"
+      ],
+      "level": "regional"
+    },
+    {
+      "name": "Magnesite",
+      "aliases": [],
+      "types": [
+        "mineral"
+      ],
+      "level": "state"
+    },
+    {
+      "name": "Rhodochrosite",
+      "aliases": [],
+      "types": [
+        "mineral"
+      ],
+      "level": "state"
+    },
+    {
+      "name": "Siderite",
+      "aliases": [],
+      "types": [
+        "mineral"
+      ],
+      "level": "state"
+    },
+    {
+      "name": "Copper",
+      "aliases": [],
+      "types": [
+        "mineral"
+      ],
+      "level": "regional"
+    },
+    {
+      "name": "Diamond",
+      "aliases": [],
+      "types": [
+        "mineral"
+      ],
+      "level": "regional"
+    },
+    {
+      "name": "Gold",
+      "aliases": [],
+      "types": [
+        "mineral"
+      ],
+      "level": "regional"
+    },
+    {
+      "name": "Graphite",
+      "aliases": [],
+      "types": [
+        "mineral"
+      ],
+      "level": "regional"
+    },
+    {
+      "name": "Silver",
+      "aliases": [],
+      "types": [
+        "mineral"
+      ],
+      "level": "regional"
+    },
+    {
+      "name": "Sulfur",
+      "aliases": [
+        "Sulphur"
+      ],
+      "types": [
+        "mineral"
+      ],
+      "level": "regional"
+    },
+    {
+      "name": "Fluorite",
+      "aliases": [],
+      "types": [
+        "mineral"
+      ],
+      "level": "regional"
+    },
+    {
+      "name": "Halite",
+      "aliases": [
+        "Rock Salt"
+      ],
+      "types": [
+        "mineral",
+        "sedimentary"
+      ],
+      "level": "regional"
+    },
+    {
+      "name": "Corundum",
+      "aliases": [],
+      "types": [
+        "mineral"
+      ],
+      "level": "regional"
+    },
+    {
+      "name": "Goethite",
+      "aliases": [
+        "Limonite"
+      ],
+      "types": [
+        "mineral"
+      ],
+      "level": "regional"
+    },
+    {
+      "name": "Hematite",
+      "aliases": [],
+      "types": [
+        "mineral"
+      ],
+      "level": "regional"
+    },
+    {
+      "name": "Magnetite",
+      "aliases": [],
+      "types": [
+        "mineral"
+      ],
+      "level": "regional"
+    },
+    {
+      "name": "Pyrolusite",
+      "aliases": [],
+      "types": [
+        "mineral"
+      ],
+      "level": "state"
+    },
+    {
+      "name": "Rutile",
+      "aliases": [],
+      "types": [
+        "mineral"
+      ],
+      "level": "state"
+    },
+    {
+      "name": "Zincite",
+      "aliases": [],
+      "types": [
+        "mineral"
+      ],
+      "level": "state"
+    },
+    {
+      "name": "Turquoise",
+      "aliases": [],
+      "types": [
+        "mineral"
+      ],
+      "level": "state"
+    },
+    {
+      "name": "Fluorapatite",
+      "aliases": [],
+      "types": [
+        "mineral"
+      ],
+      "level": "regional"
+    },
+    {
+      "name": "Pyromorphite",
+      "aliases": [],
+      "types": [
+        "mineral"
+      ],
+      "level": "state"
+    },
+    {
+      "name": "Vanadinite",
+      "aliases": [],
+      "types": [
+        "mineral"
+      ],
+      "level": "state"
+    },
+    {
+      "name": "Barite",
+      "aliases": [],
+      "types": [
+        "mineral"
+      ],
+      "level": "regional"
+    },
+    {
+      "name": "Celestite",
+      "aliases": [
+        "Celestine"
+      ],
+      "types": [
+        "mineral"
+      ],
+      "level": "regional"
+    },
+    {
+      "name": "Gypsum",
+      "aliases": [
+        "Rock Gypsum"
+      ],
+      "types": [
+        "mineral",
+        "sedimentary"
+      ],
+      "level": "regional"
+    },
+    {
+      "name": "Alabaster",
+      "aliases": [],
+      "types": [
+        "mineral"
+      ],
+      "level": "regional"
+    },
+    {
+      "name": "Satin Spar",
+      "aliases": [],
+      "types": [
+        "mineral"
+      ],
+      "level": "regional"
+    },
+    {
+      "name": "Selenite",
+      "aliases": [],
+      "types": [
+        "mineral"
+      ],
+      "level": "regional"
+    },
+    {
+      "name": "Bornite",
+      "aliases": [],
+      "types": [
+        "mineral"
+      ],
+      "level": "state"
+    },
+    {
+      "name": "Chalcopyrite",
+      "aliases": [],
+      "types": [
+        "mineral"
+      ],
+      "level": "regional"
+    },
+    {
+      "name": "Galena",
+      "aliases": [],
+      "types": [
+        "mineral"
+      ],
+      "level": "regional"
+    },
+    {
+      "name": "Pyrite",
+      "aliases": [],
+      "types": [
+        "mineral"
+      ],
+      "level": "regional"
+    },
+    {
+      "name": "Sphalerite",
+      "aliases": [],
+      "types": [
+        "mineral"
+      ],
+      "level": "regional"
+    },
+    {
+      "name": "Stibnite",
+      "aliases": [],
+      "types": [
+        "mineral"
+      ],
+      "level": "state"
+    },
+    {
+      "name": "Actinolite",
+      "aliases": [],
+      "types": [
+        "mineral"
+      ],
+      "level": "state"
+    },
+    {
+      "name": "Hornblende",
+      "aliases": [],
+      "types": [
+        "mineral"
+      ],
+      "level": "regional"
+    },
+    {
+      "name": "Tremolite",
+      "aliases": [],
+      "types": [
+        "mineral"
+      ],
+      "level": "state"
+    },
+    {
+      "name": "Apophyllite",
+      "aliases": [],
+      "types": [
+        "mineral"
+      ],
+      "level": "state"
+    },
+    {
+      "name": "Beryl",
+      "aliases": [],
+      "types": [
+        "mineral"
+      ],
+      "level": "regional"
+    },
+    {
+      "name": "Chrysocolla",
+      "aliases": [],
+      "types": [
+        "mineral"
+      ],
+      "level": "state"
+    },
+    {
+      "name": "Dioptase",
+      "aliases": [],
+      "types": [
+        "mineral"
+      ],
+      "level": "state"
+    },
+    {
+      "name": "Epidote",
+      "aliases": [],
+      "types": [
+        "mineral"
+      ],
+      "level": "regional"
+    },
+    {
+      "name": "Albite",
+      "aliases": [],
+      "types": [
+        "mineral"
+      ],
+      "level": "regional"
+    },
+    {
+      "name": "Labradorite",
+      "aliases": [],
+      "types": [
+        "mineral"
+      ],
+      "level": "regional"
+    },
+    {
+      "name": "Amazonite",
+      "aliases": [],
+      "types": [
+        "mineral"
+      ],
+      "level": "regional"
+    },
+    {
+      "name": "Orthoclase",
+      "aliases": [],
+      "types": [
+        "mineral"
+      ],
+      "level": "regional"
+    },
+    {
+      "name": "Microcline",
+      "aliases": [],
+      "types": [
+        "mineral"
+      ],
+      "level": "regional"
+    },
+    {
+      "name": "Potassium Feldspar",
+      "aliases": [
+        "K-Feldspar"
+      ],
+      "types": [
+        "mineral"
+      ],
+      "level": "regional"
+    },
+    {
+      "name": "Almandine",
+      "aliases": [],
+      "types": [
+        "mineral"
+      ],
+      "level": "regional"
+    },
+    {
+      "name": "Grossular",
+      "aliases": [],
+      "types": [
+        "mineral"
+      ],
+      "level": "regional"
+    },
+    {
+      "name": "Kaolinite",
+      "aliases": [],
+      "types": [
+        "mineral"
+      ],
+      "level": "regional"
+    },
+    {
+      "name": "Kyanite",
+      "aliases": [],
+      "types": [
+        "mineral"
+      ],
+      "level": "regional"
+    },
+    {
+      "name": "Biotite",
+      "aliases": [],
+      "types": [
+        "mineral"
+      ],
+      "level": "regional"
+    },
+    {
+      "name": "Lepidolite",
+      "aliases": [],
+      "types": [
+        "mineral"
+      ],
+      "level": "state"
+    },
+    {
+      "name": "Muscovite",
+      "aliases": [],
+      "types": [
+        "mineral"
+      ],
+      "level": "regional"
+    },
+    {
+      "name": "Olivine",
+      "aliases": [],
+      "types": [
+        "mineral"
+      ],
+      "level": "regional"
+    },
+    {
+      "name": "Prehnite",
+      "aliases": [],
+      "types": [
+        "mineral"
+      ],
+      "level": "state"
+    },
+    {
+      "name": "Augite",
+      "aliases": [],
+      "types": [
+        "mineral"
+      ],
+      "level": "regional"
+    },
+    {
+      "name": "Rhodonite",
+      "aliases": [],
+      "types": [
+        "mineral"
+      ],
+      "level": "state"
+    },
+    {
+      "name": "Spodumene",
+      "aliases": [],
+      "types": [
+        "mineral"
+      ],
+      "level": "state"
+    },
+    {
+      "name": "Aventurine",
+      "aliases": [],
+      "types": [
+        "mineral"
+      ],
+      "level": "regional"
+    },
+    {
+      "name": "Agate",
+      "aliases": [
+        "Chalcedony"
+      ],
+      "types": [
+        "mineral"
+      ],
+      "level": "regional"
+    },
+    {
+      "name": "Amethyst",
+      "aliases": [],
+      "types": [
+        "mineral"
+      ],
+      "level": "regional"
+    },
+    {
+      "name": "Citrine",
+      "aliases": [],
+      "types": [
+        "mineral"
+      ],
+      "level": "regional"
+    },
+    {
+      "name": "Jasper",
+      "aliases": [],
+      "types": [
+        "mineral"
+      ],
+      "level": "state"
+    },
+    {
+      "name": "Milky Quartz",
+      "aliases": [],
+      "types": [
+        "mineral"
+      ],
+      "level": "regional"
+    },
+    {
+      "name": "Opal",
+      "aliases": [],
+      "types": [
+        "mineral"
+      ],
+      "level": "regional"
+    },
+    {
+      "name": "Rock Crystal",
+      "aliases": [],
+      "types": [
+        "mineral"
+      ],
+      "level": "regional"
+    },
+    {
+      "name": "Rose Quartz",
+      "aliases": [],
+      "types": [
+        "mineral"
+      ],
+      "level": "regional"
+    },
+    {
+      "name": "Smoky Quartz",
+      "aliases": [],
+      "types": [
+        "mineral"
+      ],
+      "level": "state"
+    },
+    {
+      "name": "Tiger's Eye",
+      "aliases": [
+        "Tigers Eye",
+        "Tiger Eye"
+      ],
+      "types": [
+        "mineral"
+      ],
+      "level": "state"
+    },
+    {
+      "name": "Sodalite",
+      "aliases": [],
+      "types": [
+        "mineral"
+      ],
+      "level": "regional"
+    },
+    {
+      "name": "Staurolite",
+      "aliases": [],
+      "types": [
+        "mineral"
+      ],
+      "level": "regional"
+    },
+    {
+      "name": "Stilbite",
+      "aliases": [],
+      "types": [
+        "mineral"
+      ],
+      "level": "state"
+    },
+    {
+      "name": "Talc",
+      "aliases": [],
+      "types": [
+        "mineral"
+      ],
+      "level": "regional"
+    },
+    {
+      "name": "Topaz",
+      "aliases": [],
+      "types": [
+        "mineral"
+      ],
+      "level": "regional"
+    },
+    {
+      "name": "Tourmaline",
+      "aliases": [],
+      "types": [
+        "mineral"
+      ],
+      "level": "regional"
+    },
+    {
+      "name": "Willemite",
+      "aliases": [],
+      "types": [
+        "mineral"
+      ],
+      "level": "state"
+    },
+    {
+      "name": "Wollastonite",
+      "aliases": [],
+      "types": [
+        "mineral"
+      ],
+      "level": "state"
+    },
+    {
+      "name": "Zircon",
+      "aliases": [],
+      "types": [
+        "mineral"
+      ],
+      "level": "state"
+    },
+    {
+      "name": "Andesite",
+      "aliases": [],
+      "types": [
+        "igneous"
+      ],
+      "level": "regional"
+    },
+    {
+      "name": "Basalt",
+      "aliases": [],
+      "types": [
+        "igneous"
+      ],
+      "level": "regional"
+    },
+    {
+      "name": "Diorite",
+      "aliases": [],
+      "types": [
+        "igneous"
+      ],
+      "level": "regional"
+    },
+    {
+      "name": "Gabbro",
+      "aliases": [],
+      "types": [
+        "igneous"
+      ],
+      "level": "regional"
+    },
+    {
+      "name": "Granite",
+      "aliases": [],
+      "types": [
+        "igneous"
+      ],
+      "level": "regional"
+    },
+    {
+      "name": "Obsidian",
+      "aliases": [],
+      "types": [
+        "igneous"
+      ],
+      "level": "regional"
+    },
+    {
+      "name": "Pegmatite",
+      "aliases": [],
+      "types": [
+        "igneous"
+      ],
+      "level": "regional"
+    },
+    {
+      "name": "Peridotite",
+      "aliases": [],
+      "types": [
+        "igneous"
+      ],
+      "level": "regional"
+    },
+    {
+      "name": "Pumice",
+      "aliases": [],
+      "types": [
+        "igneous"
+      ],
+      "level": "regional"
+    },
+    {
+      "name": "Rhyolite",
+      "aliases": [],
+      "types": [
+        "igneous"
+      ],
+      "level": "regional"
+    },
+    {
+      "name": "Scoria",
+      "aliases": [],
+      "types": [
+        "igneous"
+      ],
+      "level": "regional"
+    },
+    {
+      "name": "Syenite",
+      "aliases": [],
+      "types": [
+        "igneous"
+      ],
+      "level": "state"
+    },
+    {
+      "name": "Tuff",
+      "aliases": [],
+      "types": [
+        "igneous"
+      ],
+      "level": "state"
+    },
+    {
+      "name": "Tuff Breccia",
+      "aliases": [],
+      "types": [
+        "igneous"
+      ],
+      "level": "state"
+    },
+    {
+      "name": "Banded Iron Formation",
+      "aliases": [
+        "BIF"
+      ],
+      "types": [
+        "sedimentary"
+      ],
+      "level": "regional"
+    },
+    {
+      "name": "Bauxite",
+      "aliases": [],
+      "types": [
+        "sedimentary"
+      ],
+      "level": "regional"
+    },
+    {
+      "name": "Breccia",
+      "aliases": [],
+      "types": [
+        "sedimentary"
+      ],
+      "level": "regional"
+    },
+    {
+      "name": "Chert",
+      "aliases": [
+        "Flint"
+      ],
+      "types": [
+        "sedimentary"
+      ],
+      "level": "regional"
+    },
+    {
+      "name": "Conglomerate",
+      "aliases": [],
+      "types": [
+        "sedimentary"
+      ],
+      "level": "regional"
+    },
+    {
+      "name": "Diatomite",
+      "aliases": [],
+      "types": [
+        "sedimentary"
+      ],
+      "level": "state"
+    },
+    {
+      "name": "Dolostone",
+      "aliases": [],
+      "types": [
+        "sedimentary"
+      ],
+      "level": "regional"
+    },
+    {
+      "name": "Shale",
+      "aliases": [],
+      "types": [
+        "sedimentary"
+      ],
+      "level": "regional"
+    },
+    {
+      "name": "Anthracite",
+      "aliases": [],
+      "types": [
+        "sedimentary"
+      ],
+      "level": "regional"
+    },
+    {
+      "name": "Bituminous",
+      "aliases": [
+        "Bituminous Coal"
+      ],
+      "types": [
+        "sedimentary"
+      ],
+      "level": "regional"
+    },
+    {
+      "name": "Lignite",
+      "aliases": [],
+      "types": [
+        "sedimentary"
+      ],
+      "level": "regional"
+    },
+    {
+      "name": "Chalk",
+      "aliases": [],
+      "types": [
+        "sedimentary"
+      ],
+      "level": "regional"
+    },
+    {
+      "name": "Coquina",
+      "aliases": [],
+      "types": [
+        "sedimentary"
+      ],
+      "level": "regional"
+    },
+    {
+      "name": "Fossil Limestone",
+      "aliases": [],
+      "types": [
+        "sedimentary"
+      ],
+      "level": "regional"
+    },
+    {
+      "name": "Oolitic Limestone",
+      "aliases": [],
+      "types": [
+        "sedimentary"
+      ],
+      "level": "regional"
+    },
+    {
+      "name": "Travertine",
+      "aliases": [],
+      "types": [
+        "sedimentary"
+      ],
+      "level": "regional"
+    },
+    {
+      "name": "Arkose",
+      "aliases": [],
+      "types": [
+        "sedimentary"
+      ],
+      "level": "regional"
+    },
+    {
+      "name": "Greywacke",
+      "aliases": [
+        "Graywacke"
+      ],
+      "types": [
+        "sedimentary"
+      ],
+      "level": "state"
+    },
+    {
+      "name": "Quartz Sandstone",
+      "aliases": [],
+      "types": [
+        "sedimentary"
+      ],
+      "level": "regional"
+    },
+    {
+      "name": "Amphibolite",
+      "aliases": [],
+      "types": [
+        "metamorphic"
+      ],
+      "level": "state"
+    },
+    {
+      "name": "Gneiss",
+      "aliases": [],
+      "types": [
+        "metamorphic"
+      ],
+      "level": "regional"
+    },
+    {
+      "name": "Marble",
+      "aliases": [],
+      "types": [
+        "metamorphic"
+      ],
+      "level": "regional"
+    },
+    {
+      "name": "Phyllite",
+      "aliases": [],
+      "types": [
+        "metamorphic"
+      ],
+      "level": "regional"
+    },
+    {
+      "name": "Quartzite",
+      "aliases": [],
+      "types": [
+        "metamorphic"
+      ],
+      "level": "regional"
+    },
+    {
+      "name": "Garnet Schist",
+      "aliases": [],
+      "types": [
+        "metamorphic"
+      ],
+      "level": "regional"
+    },
+    {
+      "name": "Mica Schist",
+      "aliases": [],
+      "types": [
+        "metamorphic"
+      ],
+      "level": "regional"
+    },
+    {
+      "name": "Talc Schist",
+      "aliases": [
+        "Soapstone"
+      ],
+      "types": [
+        "metamorphic"
+      ],
+      "level": "state"
+    },
+    {
+      "name": "Serpentinite",
+      "aliases": [],
+      "types": [
+        "metamorphic"
+      ],
+      "level": "state"
+    },
+    {
+      "name": "Slate",
+      "aliases": [],
+      "types": [
+        "metamorphic"
+      ],
+      "level": "regional"
+    },
+    {
+      "name": "Schist",
+      "aliases": [],
+      "types": [
+        "concept"
+      ],
+      "level": "regional"
+    },
+    {
+      "name": "Greenschist",
+      "aliases": [],
+      "types": [
+        "concept"
+      ],
+      "level": "regional"
+    },
+    {
+      "name": "Blueschist",
+      "aliases": [],
+      "types": [
+        "concept"
+      ],
+      "level": "regional"
+    },
+    {
+      "name": "Eclogite",
+      "aliases": [],
+      "types": [
+        "concept"
+      ],
+      "level": "regional"
+    },
+    {
+      "name": "Hornfels",
+      "aliases": [],
+      "types": [
+        "concept"
+      ],
+      "level": "regional"
+    },
+    {
+      "name": "Granulite",
+      "aliases": [],
+      "types": [
+        "concept"
+      ],
+      "level": "regional"
+    },
+    {
+      "name": "Zeolite",
+      "aliases": [],
+      "types": [
+        "concept"
+      ],
+      "level": "regional"
+    },
+    {
+      "name": "Ripple Marks",
+      "aliases": [
+        "Ripples"
+      ],
+      "types": [
+        "concept"
+      ],
+      "level": "regional"
+    },
+    {
+      "name": "Mud Cracks",
+      "aliases": [
+        "Mudcracks"
+      ],
+      "types": [
+        "concept"
+      ],
+      "level": "regional"
+    },
+    {
+      "name": "Crossbedding",
+      "aliases": [
+        "Cross Bedding",
+        "Cross-bedding"
+      ],
+      "types": [
+        "concept"
+      ],
+      "level": "regional"
+    },
+    {
+      "name": "Graded Bedding",
+      "aliases": [],
+      "types": [
+        "concept"
+      ],
+      "level": "regional"
+    },
+    {
+      "name": "Plane Bedding",
+      "aliases": [
+        "Planar Bedding"
+      ],
+      "types": [
+        "concept"
+      ],
+      "level": "regional"
+    },
+    {
+      "name": "Fossil Tracks",
+      "aliases": [
+        "Tracks and Trails",
+        "Trace Fossils",
+        "Fossil Trails",
+        "Fossil Tracks and Trails"
+      ],
+      "types": [
+        "concept"
+      ],
+      "level": "regional"
+    },
+    {
+      "name": "Sillimanite",
+      "aliases": [],
+      "types": [
+        "mineral"
+      ],
+      "level": "regional"
+    },
+    {
+      "name": "Quartz",
+      "aliases": [],
+      "types": [
+        "mineral"
+      ],
+      "level": "regional"
+    },
+    {
+      "name": "Mica",
+      "aliases": [],
+      "types": [
+        "mineral"
+      ],
+      "level": "regional"
+    },
+    {
+      "name": "Feldspar",
+      "aliases": [],
+      "types": [
+        "mineral"
+      ],
+      "level": "regional"
+    },
+    {
+      "name": "Garnet",
+      "aliases": [],
+      "types": [
+        "mineral"
+      ],
+      "level": "regional"
+    },
+    {
+      "name": "Chlorite",
+      "aliases": [],
+      "types": [
+        "mineral"
+      ],
+      "level": "regional"
+    },
+    {
+      "name": "Limestone",
+      "aliases": [],
+      "types": [
+        "sedimentary"
+      ],
+      "level": "regional"
+    },
+    {
+      "name": "Sandstone",
+      "aliases": [],
+      "types": [
+        "sedimentary"
+      ],
+      "level": "regional"
+    },
+    {
+      "name": "Coal",
+      "aliases": [],
+      "types": [
+        "sedimentary"
+      ],
+      "level": "regional"
+    },
+    {
+      "name": "Andalusite",
+      "aliases": [],
+      "types": [
+        "mineral"
+      ],
+      "level": "regional"
+    }
+  ]
 }
