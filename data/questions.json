@@ -2,12 +2,152 @@
   "questions": [
     {
       "id": "question-001",
-      "question": "Name a mineral containing manganese.",
+      "question": "Name a mineral with manganese in its formula.",
       "answers": {
         "Dirt": [],
-        "Quartz": ["Pyrolusite"],
-        "Fluorite": ["Rhodochrosite"],
+        "Quartz": [
+          "Rhodochrosite"
+        ],
+        "Fluorite": [
+          "Pyrolusite",
+          "Rhodonite"
+        ],
         "Diamond": [],
+        "Rockillion": []
+      }
+    },
+    {
+      "id": "question-002",
+      "question": "Name a mineral with a Mohs hardness of 2 or less.",
+      "answers": {
+        "Dirt": [
+          "Talc"
+        ],
+        "Quartz": [
+          "Gypsum",
+          "Graphite"
+        ],
+        "Fluorite": [
+          "Sulfur",
+          "Selenite"
+        ],
+        "Diamond": [
+          "Kaolinite",
+          "Alabaster",
+          "Satin Spar"
+        ],
+        "Rockillion": [
+          "Stibnite"
+        ]
+      }
+    },
+    {
+      "id": "question-003",
+      "question": "Name a carbonate mineral.",
+      "answers": {
+        "Dirt": [
+          "Calcite"
+        ],
+        "Quartz": [
+          "Dolomite",
+          "Malachite"
+        ],
+        "Fluorite": [
+          "Aragonite",
+          "Azurite"
+        ],
+        "Diamond": [
+          "Rhodochrosite",
+          "Siderite",
+          "Magnesite"
+        ],
+        "Rockillion": []
+      }
+    },
+    {
+      "id": "question-004",
+      "question": "Name a foliated metamorphic rock.",
+      "answers": {
+        "Dirt": [
+          "Slate",
+          "Gneiss"
+        ],
+        "Quartz": [
+          "Schist"
+        ],
+        "Fluorite": [
+          "Phyllite"
+        ],
+        "Diamond": [
+          "Mica Schist",
+          "Garnet Schist",
+          "Talc Schist",
+          "Amphibolite"
+        ],
+        "Rockillion": []
+      }
+    },
+    {
+      "id": "question-005",
+      "question": "Name a coarse-grained igneous rock.",
+      "answers": {
+        "Dirt": [
+          "Granite"
+        ],
+        "Quartz": [
+          "Gabbro",
+          "Diorite"
+        ],
+        "Fluorite": [
+          "Pegmatite",
+          "Peridotite"
+        ],
+        "Diamond": [
+          "Syenite"
+        ],
+        "Rockillion": []
+      }
+    },
+    {
+      "id": "question-006",
+      "question": "Name a metamorphic facies.",
+      "answers": {
+        "Dirt": [
+          "Greenschist"
+        ],
+        "Quartz": [
+          "Blueschist",
+          "Amphibolite"
+        ],
+        "Fluorite": [
+          "Eclogite",
+          "Hornfels"
+        ],
+        "Diamond": [
+          "Granulite",
+          "Zeolite"
+        ],
+        "Rockillion": []
+      }
+    },
+    {
+      "id": "question-007",
+      "question": "Name a primary sedimentary structure.",
+      "answers": {
+        "Dirt": [
+          "Ripple Marks",
+          "Mud Cracks"
+        ],
+        "Quartz": [
+          "Crossbedding"
+        ],
+        "Fluorite": [
+          "Graded Bedding"
+        ],
+        "Diamond": [
+          "Plane Bedding",
+          "Fossil Tracks"
+        ],
         "Rockillion": []
       }
     }
