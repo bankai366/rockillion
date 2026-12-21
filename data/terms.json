@@ -1060,6 +1060,122 @@
     "metamorphic"
    ],
    "level": "regional"
+  },
+  {
+   "name": "Schist",
+   "aliases": [],
+   "types": [
+    "concept"
+   ],
+   "level": "regional"
+  },
+  {
+   "name": "Greenschist",
+   "aliases": [],
+   "types": [
+    "concept"
+   ],
+   "level": "regional"
+  },
+  {
+   "name": "Blueschist",
+   "aliases": [],
+   "types": [
+    "concept"
+   ],
+   "level": "regional"
+  },
+  {
+   "name": "Eclogite",
+   "aliases": [],
+   "types": [
+    "concept"
+   ],
+   "level": "regional"
+  },
+  {
+   "name": "Hornfels",
+   "aliases": [],
+   "types": [
+    "concept"
+   ],
+   "level": "regional"
+  },
+  {
+   "name": "Granulite",
+   "aliases": [],
+   "types": [
+    "concept"
+   ],
+   "level": "regional"
+  },
+  {
+   "name": "Zeolite",
+   "aliases": [],
+   "types": [
+    "concept"
+   ],
+   "level": "regional"
+  },
+  {
+   "name": "Ripple Marks",
+   "aliases": [
+    "Ripples"
+   ],
+   "types": [
+    "concept"
+   ],
+   "level": "regional"
+  },
+  {
+   "name": "Mud Cracks",
+   "aliases": [
+    "Mudcracks"
+   ],
+   "types": [
+    "concept"
+   ],
+   "level": "regional"
+  },
+  {
+   "name": "Crossbedding",
+   "aliases": [
+    "Cross Bedding",
+    "Cross-bedding"
+   ],
+   "types": [
+    "concept"
+   ],
+   "level": "regional"
+  },
+  {
+   "name": "Graded Bedding",
+   "aliases": [],
+   "types": [
+    "concept"
+   ],
+   "level": "regional"
+  },
+  {
+   "name": "Plane Bedding",
+   "aliases": [
+    "Planar Bedding"
+   ],
+   "types": [
+    "concept"
+   ],
+   "level": "regional"
+  },
+  {
+   "name": "Fossil Tracks",
+   "aliases": [
+    "Tracks and Trails",
+    "Trace Fossils"
+   ],
+   "types": [
+    "concept"
+   ],
+   "level": "regional"
   }
  ]
 }
