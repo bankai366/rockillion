@@ -1,14 +1,632 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Rockillion</title>
-  <link rel="stylesheet" href="css/style.css">
-</head>
-<body>
-  <h1>Rockillion</h1>
-  <pre id="status">Loading…</pre>
-  <script type="module" src="js/daily.js"></script>
-</body>
-</html>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Rockillion preview</title><meta name="claude:search" content="Rockillion is a timed rocks and minerals trivia game. Type an answer to each question and rarer answers score more points."><style>/* Dark aero: brushed gunmetal grays with glossy aqua highlights. */
+:root { color-scheme: dark; --top: #5d676e; --bottom: #14181b; --panel: #262c30e6; --text: #e6edf0; --line: #7c8a92; --accent: #2a95b8; }
+body { margin: 0; min-height: 100vh; color: var(--text); font: 1.05rem/1.5 "Segoe UI", "Frutiger", "Myriad Pro", system-ui, sans-serif;
+  background: linear-gradient(var(--top), var(--bottom) 60%); background-attachment: fixed; }
+main { max-width: 34rem; margin: auto; padding: 1.5rem 1.25rem; }
+h1, h2, h3 { line-height: 1.25; font-weight: 600; }
+h1 { margin-top: 0; text-shadow: 0 -1px 0 #000a; }
+.glass, li, form { background: linear-gradient(#fff2, transparent 45%), var(--panel); border: 1px solid var(--line); border-radius: 4px; box-shadow: 0 3px 10px #0008, inset 0 1px 0 #fff3; }
+.glass { padding: .8rem 1rem; }
+form { display: flex; gap: .5rem; padding: .5rem; }
+input, button { font: inherit; padding: .55rem .9rem; border-radius: 3px; border: 1px solid var(--line); }
+input { flex: 1; min-width: 0; background: transparent; color: inherit; }
+button { color: #fff; cursor: pointer; text-shadow: 0 -1px 1px #0348; background: linear-gradient(#fff7, #fff1 49%, transparent 50%, #7ef4), var(--accent); box-shadow: inset 0 0 0 1px #fff5, 0 2px 5px #000a; }
+button:active:not(:disabled) { transform: translateY(2px); }
+button:disabled { opacity: .5; cursor: default; }
+ul { list-style: none; padding: 0; }
+li { padding: .35rem .7rem; margin-bottom: .35rem; }
+.clock { min-height: 1.5rem; font-variant-numeric: tabular-nums; }
+.bar { height: .7rem; margin-bottom: 1rem; border: 1px solid var(--line); background: var(--panel); }
+.bar i { display: block; height: 100%; background: linear-gradient(#fff9, transparent 55%), #3fb6d8; transition: width 1s linear; }
+
+[data-tier] { --tier: #8a9390; }
+[data-tier="Dirt"] { --tier: #9a6b45; }
+[data-tier="Quartz"] { --tier: #ff9ccb; }
+[data-tier="Fluorite"] { --tier: #2fd07a; }
+[data-tier="Diamond"] { --tier: #35d5f2; }
+[data-tier="Rockillion"] { --tier: #ffb400; }
+.gem { width: 1.5rem; height: 1.5rem; vertical-align: middle; margin-right: .4rem; filter: drop-shadow(0 2px 2px #0005); }
+.reveal .gem { width: 4rem; height: 4rem; animation: pop .5s ease-out; }
+@keyframes pop { from { transform: scale(.2) rotate(-90deg); } }
+.gem polygon { fill: var(--tier); stroke: #fff; stroke-width: .35; }
+.gem .light { fill: #fff; }
+.gem .dark { fill: #123; fill-opacity: .25; }
+.gem .base { stroke: var(--tier); stroke-width: 1.2; }
+.gem[data-tier="none"] polygon { fill: none; stroke: none; }
+.gem[data-tier="none"] .base { stroke: currentColor; stroke-opacity: .5; }
+.trail { display: flex; margin-top: .6rem; }
+.hero { display: flex; justify-content: center; margin: 2rem 0; }
+.hero .gem { width: 3.6rem; height: 3.6rem; animation: float 2.5s ease-in-out infinite alternate; }
+.hero .gem:nth-child(even) { animation-delay: -1.2s; }
+@keyframes float { from { transform: translateY(-7px); } to { transform: translateY(7px); } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+.bell { width: 100%; height: auto; display: block; }
+.bell text { fill: currentColor; font-size: 9px; }
+.bell-all { fill: #8fd6ee55; stroke: var(--line); stroke-width: 1; }
+.bell-you { fill: #3fb6d8aa; }
+.bell-mean { stroke: currentColor; stroke-width: 1; stroke-dasharray: 3 3; opacity: .7; }
+.bell-marker { stroke: #ffb400; stroke-width: 2; }
+.bell-axis { stroke: var(--line); }
+small { opacity: .75; }
+details { margin-top: .75rem; }
+summary { cursor: pointer; font-weight: 600; }
+details[open] summary { margin-bottom: .5rem; }
+
+.skip { margin: .75rem 0 0; background: linear-gradient(#fff7, #fff1 49%, transparent 50%, #f664), #c62828; border-color: #ff9a9a; }
+
+.legend { margin-top: 1.5rem; border-color: #3fb6d8; background: linear-gradient(#fff2, transparent 45%), #0f4a5ce6; }
+.legend summary { color: #8fe3ff; }
+.legend li { background: #0b3a4a99; border-color: #3fb6d888; }
+
+.tiers { display: flex; gap: .5rem; margin: .25rem 0 1rem; }
+.tiers .gem { width: 1.7rem; height: 1.7rem; margin: 0; }
+.menu-item { display: block; width: 100%; margin-bottom: .6rem; padding: .7rem 1rem; text-align: left; background: linear-gradient(#fff2, transparent 45%), var(--panel); color: var(--text); text-shadow: none; border-color: var(--line); box-shadow: 0 3px 10px #0008, inset 0 1px 0 #fff3; }
+.menu-item strong, .menu-item span { display: block; }
+.menu-item span { font-size: .85rem; opacity: .75; }
+.menu-item.primary { background: linear-gradient(#fff7, #fff1 49%, transparent 50%, #7ef4), var(--accent); color: #fff; text-shadow: 0 -1px 1px #0348; }
+.menu-item.primary span { opacity: .9; }
+.back { margin-top: 1rem; background: linear-gradient(#fff2, transparent 50%), #3b454b; text-shadow: none; }
+.stats { display: grid; grid-template-columns: 1fr auto; gap: .4rem 1rem; margin: 0 0 1rem; }
+.stats dt { opacity: .8; }
+.stats dd { margin: 0; font-weight: 600; text-align: right; }
+:root{padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}</style></head><body><main><h1>Rockillion</h1><div id="app">Loading…</div></main><script type="module">const DATA={"questions": {"questions": [{"id": "question-001", "question": "Name a mineral given as a polymorph example in the 2027 rules.", "answers": {"Dirt": ["Diamond"], "Quartz": ["Graphite", "Calcite"], "Fluorite": ["Aragonite", "Kyanite"], "Diamond": ["Orthoclase", "Microcline", "Sillimanite"], "Rockillion": ["Andalusite"]}}, {"id": "question-002", "question": "Name a mineral on the 2027 list that crystallizes in the cubic system.", "answers": {"Dirt": ["Pyrite", "Halite"], "Quartz": ["Galena", "Fluorite"], "Fluorite": ["Magnetite", "Diamond", "Garnet", "Almandine"], "Diamond": ["Sphalerite", "Gold", "Silver", "Copper", "Grossular"], "Rockillion": ["Sodalite"]}}, {"id": "question-003", "question": "Name a carbonate mineral on the 2027 list.", "answers": {"Dirt": ["Calcite"], "Quartz": ["Dolomite", "Malachite"], "Fluorite": ["Aragonite", "Azurite"], "Diamond": ["Magnesite", "Rhodochrosite"], "Rockillion": ["Siderite"]}}, {"id": "question-004", "question": "Name a foliated metamorphic rock on the 2027 list.", "answers": {"Dirt": ["Slate", "Gneiss"], "Quartz": ["Schist"], "Fluorite": ["Phyllite"], "Diamond": ["Mica Schist", "Garnet Schist"], "Rockillion": ["Talc Schist"]}}, {"id": "question-005", "question": "Name a coarse-grained (phaneritic) igneous rock on the 2027 list.", "answers": {"Dirt": ["Granite"], "Quartz": ["Diorite"], "Fluorite": ["Gabbro"], "Diamond": ["Pegmatite", "Syenite"], "Rockillion": ["Peridotite"]}}, {"id": "question-006", "question": "Name a metamorphic facies listed in the 2027 rules.", "answers": {"Dirt": ["Greenschist"], "Quartz": ["Blueschist", "Amphibolite"], "Fluorite": ["Eclogite", "Hornfels"], "Diamond": ["Granulite"], "Rockillion": ["Zeolite"]}}, {"id": "question-007", "question": "Name a primary sedimentary structure listed in the 2027 rules.", "answers": {"Dirt": ["Ripple Marks", "Mud Cracks"], "Quartz": ["Crossbedding"], "Fluorite": ["Graded Bedding"], "Diamond": ["Plane Bedding"], "Rockillion": ["Fossil Tracks"]}}]}, "categories": {"categories": [{"name": "Dirt", "points": 10}, {"name": "Quartz", "points": 25}, {"name": "Fluorite", "points": 50}, {"name": "Diamond", "points": 85}, {"name": "Rockillion", "points": 100}]}, "terms": {"terms": [{"name": "Ulexite", "aliases": [], "types": ["mineral"], "level": "regional"}, {"name": "Aragonite", "aliases": [], "types": ["mineral"], "level": "regional"}, {"name": "Azurite", "aliases": [], "types": ["mineral"], "level": "regional"}, {"name": "Calcite", "aliases": [], "types": ["mineral"], "level": "regional"}, {"name": "Dolomite", "aliases": [], "types": ["mineral"], "level": "regional"}, {"name": "Malachite", "aliases": [], "types": ["mineral"], "level": "regional"}, {"name": "Magnesite", "aliases": [], "types": ["mineral"], "level": "state"}, {"name": "Rhodochrosite", "aliases": [], "types": ["mineral"], "level": "state"}, {"name": "Siderite", "aliases": [], "types": ["mineral"], "level": "state"}, {"name": "Copper", "aliases": [], "types": ["mineral"], "level": "regional"}, {"name": "Diamond", "aliases": [], "types": ["mineral"], "level": "regional"}, {"name": "Gold", "aliases": [], "types": ["mineral"], "level": "regional"}, {"name": "Graphite", "aliases": [], "types": ["mineral"], "level": "regional"}, {"name": "Silver", "aliases": [], "types": ["mineral"], "level": "regional"}, {"name": "Sulfur", "aliases": ["Sulphur"], "types": ["mineral"], "level": "regional"}, {"name": "Fluorite", "aliases": [], "types": ["mineral"], "level": "regional"}, {"name": "Halite", "aliases": ["Rock Salt"], "types": ["mineral", "sedimentary"], "level": "regional"}, {"name": "Corundum", "aliases": [], "types": ["mineral"], "level": "regional"}, {"name": "Goethite", "aliases": ["Limonite"], "types": ["mineral"], "level": "regional"}, {"name": "Hematite", "aliases": [], "types": ["mineral"], "level": "regional"}, {"name": "Magnetite", "aliases": [], "types": ["mineral"], "level": "regional"}, {"name": "Pyrolusite", "aliases": [], "types": ["mineral"], "level": "state"}, {"name": "Rutile", "aliases": [], "types": ["mineral"], "level": "state"}, {"name": "Zincite", "aliases": [], "types": ["mineral"], "level": "state"}, {"name": "Turquoise", "aliases": [], "types": ["mineral"], "level": "state"}, {"name": "Fluorapatite", "aliases": [], "types": ["mineral"], "level": "regional"}, {"name": "Pyromorphite", "aliases": [], "types": ["mineral"], "level": "state"}, {"name": "Vanadinite", "aliases": [], "types": ["mineral"], "level": "state"}, {"name": "Barite", "aliases": [], "types": ["mineral"], "level": "regional"}, {"name": "Celestite", "aliases": ["Celestine"], "types": ["mineral"], "level": "regional"}, {"name": "Gypsum", "aliases": ["Rock Gypsum"], "types": ["mineral", "sedimentary"], "level": "regional"}, {"name": "Alabaster", "aliases": [], "types": ["mineral"], "level": "regional"}, {"name": "Satin Spar", "aliases": [], "types": ["mineral"], "level": "regional"}, {"name": "Selenite", "aliases": [], "types": ["mineral"], "level": "regional"}, {"name": "Bornite", "aliases": [], "types": ["mineral"], "level": "state"}, {"name": "Chalcopyrite", "aliases": [], "types": ["mineral"], "level": "regional"}, {"name": "Galena", "aliases": [], "types": ["mineral"], "level": "regional"}, {"name": "Pyrite", "aliases": [], "types": ["mineral"], "level": "regional"}, {"name": "Sphalerite", "aliases": [], "types": ["mineral"], "level": "regional"}, {"name": "Stibnite", "aliases": [], "types": ["mineral"], "level": "state"}, {"name": "Actinolite", "aliases": [], "types": ["mineral"], "level": "state"}, {"name": "Hornblende", "aliases": [], "types": ["mineral"], "level": "regional"}, {"name": "Tremolite", "aliases": [], "types": ["mineral"], "level": "state"}, {"name": "Apophyllite", "aliases": [], "types": ["mineral"], "level": "state"}, {"name": "Beryl", "aliases": [], "types": ["mineral"], "level": "regional"}, {"name": "Chrysocolla", "aliases": [], "types": ["mineral"], "level": "state"}, {"name": "Dioptase", "aliases": [], "types": ["mineral"], "level": "state"}, {"name": "Epidote", "aliases": [], "types": ["mineral"], "level": "regional"}, {"name": "Albite", "aliases": [], "types": ["mineral"], "level": "regional"}, {"name": "Labradorite", "aliases": [], "types": ["mineral"], "level": "regional"}, {"name": "Amazonite", "aliases": [], "types": ["mineral"], "level": "regional"}, {"name": "Orthoclase", "aliases": [], "types": ["mineral"], "level": "regional"}, {"name": "Microcline", "aliases": [], "types": ["mineral"], "level": "regional"}, {"name": "Potassium Feldspar", "aliases": ["K-Feldspar"], "types": ["mineral"], "level": "regional"}, {"name": "Almandine", "aliases": [], "types": ["mineral"], "level": "regional"}, {"name": "Grossular", "aliases": [], "types": ["mineral"], "level": "regional"}, {"name": "Kaolinite", "aliases": [], "types": ["mineral"], "level": "regional"}, {"name": "Kyanite", "aliases": [], "types": ["mineral"], "level": "regional"}, {"name": "Biotite", "aliases": [], "types": ["mineral"], "level": "regional"}, {"name": "Lepidolite", "aliases": [], "types": ["mineral"], "level": "state"}, {"name": "Muscovite", "aliases": [], "types": ["mineral"], "level": "regional"}, {"name": "Olivine", "aliases": [], "types": ["mineral"], "level": "regional"}, {"name": "Prehnite", "aliases": [], "types": ["mineral"], "level": "state"}, {"name": "Augite", "aliases": [], "types": ["mineral"], "level": "regional"}, {"name": "Rhodonite", "aliases": [], "types": ["mineral"], "level": "state"}, {"name": "Spodumene", "aliases": [], "types": ["mineral"], "level": "state"}, {"name": "Aventurine", "aliases": [], "types": ["mineral"], "level": "regional"}, {"name": "Agate", "aliases": ["Chalcedony"], "types": ["mineral"], "level": "regional"}, {"name": "Amethyst", "aliases": [], "types": ["mineral"], "level": "regional"}, {"name": "Citrine", "aliases": [], "types": ["mineral"], "level": "regional"}, {"name": "Jasper", "aliases": [], "types": ["mineral"], "level": "state"}, {"name": "Milky Quartz", "aliases": [], "types": ["mineral"], "level": "regional"}, {"name": "Opal", "aliases": [], "types": ["mineral"], "level": "regional"}, {"name": "Rock Crystal", "aliases": [], "types": ["mineral"], "level": "regional"}, {"name": "Rose Quartz", "aliases": [], "types": ["mineral"], "level": "regional"}, {"name": "Smoky Quartz", "aliases": [], "types": ["mineral"], "level": "state"}, {"name": "Tiger's Eye", "aliases": ["Tigers Eye", "Tiger Eye"], "types": ["mineral"], "level": "state"}, {"name": "Sodalite", "aliases": [], "types": ["mineral"], "level": "regional"}, {"name": "Staurolite", "aliases": [], "types": ["mineral"], "level": "regional"}, {"name": "Stilbite", "aliases": [], "types": ["mineral"], "level": "state"}, {"name": "Talc", "aliases": [], "types": ["mineral"], "level": "regional"}, {"name": "Topaz", "aliases": [], "types": ["mineral"], "level": "regional"}, {"name": "Tourmaline", "aliases": [], "types": ["mineral"], "level": "regional"}, {"name": "Willemite", "aliases": [], "types": ["mineral"], "level": "state"}, {"name": "Wollastonite", "aliases": [], "types": ["mineral"], "level": "state"}, {"name": "Zircon", "aliases": [], "types": ["mineral"], "level": "state"}, {"name": "Andesite", "aliases": [], "types": ["igneous"], "level": "regional"}, {"name": "Basalt", "aliases": [], "types": ["igneous"], "level": "regional"}, {"name": "Diorite", "aliases": [], "types": ["igneous"], "level": "regional"}, {"name": "Gabbro", "aliases": [], "types": ["igneous"], "level": "regional"}, {"name": "Granite", "aliases": [], "types": ["igneous"], "level": "regional"}, {"name": "Obsidian", "aliases": [], "types": ["igneous"], "level": "regional"}, {"name": "Pegmatite", "aliases": [], "types": ["igneous"], "level": "regional"}, {"name": "Peridotite", "aliases": [], "types": ["igneous"], "level": "regional"}, {"name": "Pumice", "aliases": [], "types": ["igneous"], "level": "regional"}, {"name": "Rhyolite", "aliases": [], "types": ["igneous"], "level": "regional"}, {"name": "Scoria", "aliases": [], "types": ["igneous"], "level": "regional"}, {"name": "Syenite", "aliases": [], "types": ["igneous"], "level": "state"}, {"name": "Tuff", "aliases": [], "types": ["igneous"], "level": "state"}, {"name": "Tuff Breccia", "aliases": [], "types": ["igneous"], "level": "state"}, {"name": "Banded Iron Formation", "aliases": ["BIF"], "types": ["sedimentary"], "level": "regional"}, {"name": "Bauxite", "aliases": [], "types": ["sedimentary"], "level": "regional"}, {"name": "Breccia", "aliases": [], "types": ["sedimentary"], "level": "regional"}, {"name": "Chert", "aliases": ["Flint"], "types": ["sedimentary"], "level": "regional"}, {"name": "Conglomerate", "aliases": [], "types": ["sedimentary"], "level": "regional"}, {"name": "Diatomite", "aliases": [], "types": ["sedimentary"], "level": "state"}, {"name": "Dolostone", "aliases": [], "types": ["sedimentary"], "level": "regional"}, {"name": "Shale", "aliases": [], "types": ["sedimentary"], "level": "regional"}, {"name": "Anthracite", "aliases": [], "types": ["sedimentary"], "level": "regional"}, {"name": "Bituminous", "aliases": ["Bituminous Coal"], "types": ["sedimentary"], "level": "regional"}, {"name": "Lignite", "aliases": [], "types": ["sedimentary"], "level": "regional"}, {"name": "Chalk", "aliases": [], "types": ["sedimentary"], "level": "regional"}, {"name": "Coquina", "aliases": [], "types": ["sedimentary"], "level": "regional"}, {"name": "Fossil Limestone", "aliases": [], "types": ["sedimentary"], "level": "regional"}, {"name": "Oolitic Limestone", "aliases": [], "types": ["sedimentary"], "level": "regional"}, {"name": "Travertine", "aliases": [], "types": ["sedimentary"], "level": "regional"}, {"name": "Arkose", "aliases": [], "types": ["sedimentary"], "level": "regional"}, {"name": "Greywacke", "aliases": ["Graywacke"], "types": ["sedimentary"], "level": "state"}, {"name": "Quartz Sandstone", "aliases": [], "types": ["sedimentary"], "level": "regional"}, {"name": "Amphibolite", "aliases": [], "types": ["metamorphic"], "level": "state"}, {"name": "Gneiss", "aliases": [], "types": ["metamorphic"], "level": "regional"}, {"name": "Marble", "aliases": [], "types": ["metamorphic"], "level": "regional"}, {"name": "Phyllite", "aliases": [], "types": ["metamorphic"], "level": "regional"}, {"name": "Quartzite", "aliases": [], "types": ["metamorphic"], "level": "regional"}, {"name": "Garnet Schist", "aliases": [], "types": ["metamorphic"], "level": "regional"}, {"name": "Mica Schist", "aliases": [], "types": ["metamorphic"], "level": "regional"}, {"name": "Talc Schist", "aliases": ["Soapstone"], "types": ["metamorphic"], "level": "state"}, {"name": "Serpentinite", "aliases": [], "types": ["metamorphic"], "level": "state"}, {"name": "Slate", "aliases": [], "types": ["metamorphic"], "level": "regional"}, {"name": "Schist", "aliases": [], "types": ["concept"], "level": "regional"}, {"name": "Greenschist", "aliases": [], "types": ["concept"], "level": "regional"}, {"name": "Blueschist", "aliases": [], "types": ["concept"], "level": "regional"}, {"name": "Eclogite", "aliases": [], "types": ["concept"], "level": "regional"}, {"name": "Hornfels", "aliases": [], "types": ["concept"], "level": "regional"}, {"name": "Granulite", "aliases": [], "types": ["concept"], "level": "regional"}, {"name": "Zeolite", "aliases": [], "types": ["concept"], "level": "regional"}, {"name": "Ripple Marks", "aliases": ["Ripples"], "types": ["concept"], "level": "regional"}, {"name": "Mud Cracks", "aliases": ["Mudcracks"], "types": ["concept"], "level": "regional"}, {"name": "Crossbedding", "aliases": ["Cross Bedding", "Cross-bedding"], "types": ["concept"], "level": "regional"}, {"name": "Graded Bedding", "aliases": [], "types": ["concept"], "level": "regional"}, {"name": "Plane Bedding", "aliases": ["Planar Bedding"], "types": ["concept"], "level": "regional"}, {"name": "Fossil Tracks", "aliases": ["Tracks and Trails", "Trace Fossils", "Fossil Trails", "Fossil Tracks and Trails"], "types": ["concept"], "level": "regional"}, {"name": "Sillimanite", "aliases": [], "types": ["mineral"], "level": "regional"}, {"name": "Quartz", "aliases": [], "types": ["mineral"], "level": "regional"}, {"name": "Mica", "aliases": [], "types": ["mineral"], "level": "regional"}, {"name": "Feldspar", "aliases": [], "types": ["mineral"], "level": "regional"}, {"name": "Garnet", "aliases": [], "types": ["mineral"], "level": "regional"}, {"name": "Chlorite", "aliases": [], "types": ["mineral"], "level": "regional"}, {"name": "Limestone", "aliases": [], "types": ["sedimentary"], "level": "regional"}, {"name": "Sandstone", "aliases": [], "types": ["sedimentary"], "level": "regional"}, {"name": "Coal", "aliases": [], "types": ["sedimentary"], "level": "regional"}, {"name": "Andalusite", "aliases": [], "types": ["mineral"], "level": "regional"}]}, "daily": {"2026-12-20": ["question-001", "question-002", "question-003", "question-004", "question-005", "question-006", "question-007"]}};
+// Loads the data files, checks them, and returns one day's questions.
+async function load(name) { return DATA[name]; }
+
+function todayKey() {
+  const d = new Date();
+  const pad = n => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+}
+
+function check(questions, categories, terms) {
+  const tiers = new Set(categories.map(c => c.name));
+  const names = new Set(terms.map(t => t.name));
+  const ids = new Set();
+  for (const q of questions) {
+    if (ids.has(q.id)) console.warn(`Duplicate id: ${q.id}`);
+    ids.add(q.id);
+    const seen = new Set();
+    for (const [tier, answers] of Object.entries(q.answers)) {
+      if (!tiers.has(tier)) console.warn(`${q.id}: unknown tier "${tier}"`);
+      for (const a of answers) {
+        if (!names.has(a)) console.warn(`${q.id}: "${a}" is not in terms.json`);
+        if (seen.has(a)) console.warn(`${q.id}: "${a}" is listed twice`);
+        seen.add(a);
+      }
+    }
+  }
+}
+
+async function loadDaily() {
+  const [q, c, t, daily] = await Promise.all(
+    ["questions", "categories", "terms", "daily"].map(load)
+  );
+  check(q.questions, c.categories, t.terms);
+  // Add ?date=2026-12-20 to the address to test another day.
+  const date = "2026-12-20";
+  const questions = (daily[date] ?? [])
+    .map(id => q.questions.find(x => x.id === id))
+    .filter(Boolean);
+  return { date, questions, categories: c.categories, terms: t.terms };
+}
+// Turns typed text into a term, then into points.
+const clean = s => s.toLowerCase().replace(/[^a-z0-9]/g, "");
+
+// Edit distance, counting two swapped letters as one mistake.
+function distance(a, b) {
+  const d = Array.from({ length: a.length + 1 }, (_, i) => [i]);
+  for (let j = 1; j <= b.length; j++) d[0][j] = j;
+  for (let i = 1; i <= a.length; i++) {
+    for (let j = 1; j <= b.length; j++) {
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+      d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + cost);
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) {
+        d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+      }
+    }
+  }
+  return d[a.length][b.length];
+}
+
+// Returns a term name, or null if unknown or equally close to two terms.
+function findTerm(input, terms) {
+  const typed = clean(input);
+  if (!typed) return null;
+  const spellings = terms.flatMap(t =>
+    [t.name, ...t.aliases].map(s => ({ name: t.name, key: clean(s) }))
+  );
+  const exact = spellings.find(s => s.key === typed);
+  if (exact) return exact.name;
+
+  const allowed = typed.length >= 10 ? 2 : typed.length >= 5 ? 1 : 0;
+  let best = allowed + 1;
+  let found = new Set();
+  for (const s of spellings) {
+    const d = distance(typed, s.key);
+    if (d < best) { best = d; found = new Set([s.name]); }
+    else if (d === best) found.add(s.name);
+  }
+  return best <= allowed && found.size === 1 ? [...found][0] : null;
+}
+
+function scoreAnswer(question, name, categories) {
+  const tier = categories.find(c => question.answers[c.name]?.includes(name));
+  return tier ? { tier: tier.name, points: tier.points } : null;
+}
+
+function maxScore(question, categories) {
+  return Math.max(0, ...categories
+    .filter(c => question.answers[c.name]?.length)
+    .map(c => c.points));
+}
+
+const READ_SECONDS = 3;
+const ANSWER_SECONDS = 30;
+const app = document.querySelector("#app");
+let data, index = 0, results = [], timer;
+
+
+function el(tag, text = "", className = "") {
+  const node = document.createElement(tag);
+  node.textContent = text;
+  node.className = className;
+  return node;
+}
+
+// One gem shape per tier, drawn in code. Colors are set in style.css.
+const SHAPES = {
+  Dirt: "4,18 7,10 13,8 20,13 19,19",
+  Quartz: "12,2 17,7 17,18 12,22 7,18 7,7",
+  Fluorite: "12,2 22,12 12,22 2,12",
+  Diamond: "7,4 17,4 22,10 12,22 2,10",
+  Rockillion: "12,1 15,8 23,9 17,14 19,22 12,18 5,22 7,14 1,9 9,8"
+};
+
+function gem(tier) {
+  const ns = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(ns, "svg");
+  svg.setAttribute("viewBox", "0 0 24 24");
+  svg.setAttribute("class", "gem");
+  svg.setAttribute("aria-hidden", "true");
+  svg.dataset.tier = tier ?? "none";
+  // Facets run from an off-center point to each edge, lit unevenly to look cut.
+  const points = (SHAPES[tier] ?? SHAPES.Fluorite).split(" ").map(p => p.split(",").map(Number));
+  const add = (list, shade, opacity) => {
+    const facet = document.createElementNS(ns, "polygon");
+    facet.setAttribute("points", list.map(p => p.join(",")).join(" "));
+    facet.setAttribute("class", shade);
+    facet.style.fillOpacity = opacity;
+    svg.append(facet);
+  };
+  add(points, "base", 0.8);
+  points.forEach((p, i) => {
+    const light = [0.75, 0.15, 0.5, 0.05, 0.35][i % 5];
+    add([[11, 10], p, points[(i + 1) % points.length]], i % 2 ? "dark" : "light", light);
+  });
+  add(points.map(([x, y]) => [11 + (x - 11) * 0.45, 10 + (y - 10) * 0.45]), "light", 0.45);
+  return svg;
+}
+
+const total = () => results.reduce((sum, r) => sum + r.points, 0);
+
+// Find sounds, made from tapped materials instead of musical notes:
+// each tier is a small struck object, and rarer ones ring longer and higher.
+// Each partial is [frequency ratio, loudness, how long it rings in seconds].
+const STRIKES = {
+  Quartz:  { pitch: 2100, partials: [[1, 1, .32], [1.43, .5, .2], [2.17, .3, .1]], click: .5 },
+  Fluorite: { pitch: 1250, partials: [[1, 1, .6], [2.76, .45, .35], [5.4, .2, .15]], click: .35 },
+  Diamond: { pitch: 2300, partials: [[1, 1, 1.7], [2.32, .5, 1.1], [4.25, .3, .6], [6.63, .15, .3]], click: .4 },
+  Rockillion: { pitch: 1900, partials: [[1, 1, 2.4], [2.32, .5, 1.5], [4.25, .3, .8]], click: .4, again: [0.13, 1.47] }
+};
+
+function noise(ctx, seconds) {
+  const buffer = ctx.createBuffer(1, Math.ceil(ctx.sampleRate * seconds), ctx.sampleRate);
+  const data = buffer.getChannelData(0);
+  for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
+  const source = ctx.createBufferSource();
+  source.buffer = buffer;
+  return source;
+}
+
+function burst(ctx, out, at, type, freq, seconds, level) {
+  const source = noise(ctx, seconds);
+  const filter = ctx.createBiquadFilter();
+  filter.type = type;
+  filter.frequency.value = freq;
+  const gain = ctx.createGain();
+  gain.gain.setValueAtTime(level, at);
+  gain.gain.exponentialRampToValueAtTime(0.0001, at + seconds);
+  source.connect(filter).connect(gain).connect(out);
+  source.start(at);
+}
+
+function strike(ctx, out, at, spec, shift = 1) {
+  burst(ctx, out, at, "highpass", 4000, 0.012, spec.click);
+  const base = spec.pitch * shift * (1 + (Math.random() - 0.5) * 0.02);
+  for (const [ratio, level, ring] of spec.partials) {
+    const osc = ctx.createOscillator();
+    osc.frequency.value = base * ratio;
+    const gain = ctx.createGain();
+    gain.gain.setValueAtTime(level * 0.3, at);
+    gain.gain.exponentialRampToValueAtTime(0.0001, at + ring);
+    osc.connect(gain).connect(out);
+    osc.start(at);
+    osc.stop(at + ring);
+  }
+}
+
+function playFind(ctx, tier, at = ctx.currentTime) {
+  const out = ctx.createGain();
+  out.gain.value = 0.5;
+  out.connect(ctx.destination);
+  if (tier === "Dirt") {
+    // A soft thump and a few crumbs falling.
+    burst(ctx, out, at, "lowpass", 380, 0.22, 1.2);
+    const thump = ctx.createOscillator();
+    const gain = ctx.createGain();
+    thump.frequency.setValueAtTime(110, at);
+    thump.frequency.exponentialRampToValueAtTime(55, at + 0.12);
+    gain.gain.setValueAtTime(0.7, at);
+    gain.gain.exponentialRampToValueAtTime(0.0001, at + 0.14);
+    thump.connect(gain).connect(out);
+    thump.start(at);
+    thump.stop(at + 0.15);
+    for (let i = 0; i < 4; i++) burst(ctx, out, at + 0.1 + Math.random() * 0.25, "bandpass", 900 + Math.random() * 900, 0.03, 0.25);
+    return;
+  }
+  const spec = STRIKES[tier];
+  if (!spec) return;
+  strike(ctx, out, at, spec);
+  if (spec.again) strike(ctx, out, at + spec.again[0], spec, spec.again[1]);
+}
+
+let audio;
+function sfx(tier) {
+  try {
+    audio ??= new AudioContext();
+    audio.resume();
+    playFind(audio, tier);
+  } catch (err) {
+    console.warn(`Sound did not play: ${err.message}`);
+  }
+}
+
+function countdown(seconds, onTick, onEnd) {
+  clearInterval(timer);
+  const end = Date.now() + seconds * 1000;
+  const tick = () => {
+    const left = Math.ceil((end - Date.now()) / 1000);
+    if (left > 0) return onTick(left);
+    clearInterval(timer);
+    onEnd();
+  };
+  timer = setInterval(tick, 200);
+  tick();
+}
+
+function showQuestion() {
+  const q = data.questions[index];
+  const form = el("form");
+  const input = el("input");
+  input.autocomplete = "off";
+  input.spellcheck = false;
+  input.disabled = true;
+  input.setAttribute("aria-label", "Your answer");
+  const button = el("button", "Answer");
+  button.disabled = true;
+  form.append(input, button);
+  const clock = el("p", "", "clock");
+  const skip = el("button", "Skip", "skip");
+  skip.type = "button";
+  const message = el("p");
+  const bar = el("div", "", "bar");
+  const fill = el("i");
+  bar.append(fill);
+  const trail = el("div", "", "trail");
+  data.questions.forEach((_, i) => trail.append(gem(results[i]?.tier)));
+  message.setAttribute("role", "status");
+  app.replaceChildren(
+    trail, el("p", `Question ${index + 1} of ${data.questions.length}`),
+    el("h2", q.question, "glass"), clock, bar, form, skip, message
+  );
+
+  let done = false;
+  const finish = (name, score, skipped = false) => {
+    done = true;
+    clearInterval(timer);
+    results.push({ q, name, tier: score?.tier, points: score?.points ?? 0 });
+    bar.hidden = true;
+    skip.hidden = true;
+    input.disabled = button.disabled = true;
+    clock.textContent = "";
+    message.textContent = score
+      ? `${name}: ${score.tier}, +${score.points}`
+      : skipped ? "Skipped." : "Time’s up.";
+    if (score) {
+      message.className = "reveal";
+      sfx(score.tier);
+      message.prepend(gem(score.tier));
+      trail.children[index].replaceWith(gem(score.tier));
+    }
+    const last = index === data.questions.length - 1;
+    const next = el("button", last ? "See results" : "Next question");
+    next.onclick = () => { index++; last ? showResults() : showQuestion(); };
+    app.append(next);
+    next.focus();
+  };
+
+  skip.onclick = () => { if (!done) finish(null, null, true); };
+
+  form.onsubmit = event => {
+    event.preventDefault();
+    if (done) return;
+    const name = findTerm(input.value, data.terms);
+    if (!name) { message.textContent = "Not recognized. Check the spelling or be more specific."; return; }
+    const score = scoreAnswer(q, name, data.categories);
+    if (!score) { message.textContent = `${name} doesn’t count here. Try again.`; return; }
+    finish(name, score);
+  };
+
+  countdown(READ_SECONDS,
+    s => clock.textContent = `Read the question: ${s}`,
+    () => {
+      input.disabled = button.disabled = false;
+      input.focus();
+      countdown(ANSWER_SECONDS,
+        s => {
+          clock.textContent = `${s} seconds left`;
+          fill.style.width = `${(s / ANSWER_SECONDS) * 100}%`;
+        },
+        () => finish(null, null));
+    });
+}
+
+// There is no player data yet, so the bell curve uses an assumed typical day:
+// an average score near 22% of the maximum, with most players within 10% of it.
+const TYPICAL_MEAN = 0.22;
+const TYPICAL_SPREAD = 0.1;
+
+function erf(x) {
+  const t = 1 / (1 + 0.3275911 * Math.abs(x));
+  const y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-x * x);
+  return x >= 0 ? y : -y;
+}
+
+function bellCurve(score, max) {
+  const ns = "http://www.w3.org/2000/svg";
+  const mean = max * TYPICAL_MEAN;
+  const spread = max * TYPICAL_SPREAD;
+  const W = 300, H = 130, left = 10, width = 280, base = 105, tall = 85;
+  const x = value => left + (value / max) * width;
+  const y = value => base - tall * Math.exp(-0.5 * ((value - mean) / spread) ** 2);
+  const line = (to, from = 0) => {
+    let d = `M${x(from)},${base}`;
+    for (let i = 0; i <= 60; i++) {
+      const v = from + ((to - from) * i) / 60;
+      d += ` L${x(v).toFixed(1)},${y(v).toFixed(1)}`;
+    }
+    return `${d} L${x(to)},${base} Z`;
+  };
+  const make = (tag, attrs) => {
+    const node = document.createElementNS(ns, tag);
+    for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
+    return node;
+  };
+  const percent = Math.round(50 * (1 + erf((score - mean) / (spread * Math.SQRT2))));
+  const svg = make("svg", { viewBox: `0 0 ${W} ${H}`, class: "bell", role: "img",
+    "aria-label": `Your score of ${score} compared with the average of about ${Math.round(mean)}` });
+  const label = (text, at, top, anchor = "middle") => {
+    const node = make("text", { x: at, y: top, "text-anchor": anchor });
+    node.textContent = text;
+    return node;
+  };
+  const markerX = Math.min(Math.max(x(score), 30), W - 30);
+  svg.append(
+    make("path", { d: line(max), class: "bell-all" }),
+    make("path", { d: line(score), class: "bell-you" }),
+    make("line", { x1: x(mean), x2: x(mean), y1: 20, y2: base, class: "bell-mean" }),
+    make("line", { x1: x(score), x2: x(score), y1: 8, y2: base, class: "bell-marker" }),
+    make("line", { x1: left, x2: W - left, y1: base, y2: base, class: "bell-axis" }),
+    label("You", markerX, 10),
+    label("Average", x(mean), 22, x(mean) > W - 70 ? "end" : "start"),
+    label("0", left, 122, "start"),
+    label(String(max), W - left, 122, "end")
+  );
+  const box = el("div", "", "glass");
+  box.append(
+    svg,
+    el("p", `Better than about ${Math.min(99, Math.max(1, percent))}% of players.`),
+    el("small", "The curve is an estimate of a typical day, not real player data.")
+  );
+  return box;
+}
+
+function showResults(fromSaved = false) {
+  const score = total();
+  const max = results.reduce((sum, r) => sum + maxScore(r.q, data.categories), 0);
+  if (!fromSaved) {
+    saved.days[data.date] = {
+      score, max,
+      answers: results.map(r => ({ id: r.q.id, name: r.name, tier: r.tier, points: r.points }))
+    };
+    persist();
+  }
+  const heading = el("h2", `You scored ${score} / ${max}`, "glass");
+  app.replaceChildren(heading);
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const began = performance.now();
+    const count = now => {
+      const t = Math.min(1, (now - began) / 1200);
+      heading.textContent = `You scored ${Math.round(score * t)} / ${max}`;
+      if (t < 1) requestAnimationFrame(count);
+    };
+    requestAnimationFrame(count);
+  }
+  app.append(bellCurve(score, max));
+  for (const r of results) {
+    const list = el("ul");
+    for (const c of data.categories) {
+      const answers = r.q.answers[c.name] ?? [];
+      if (!answers.length) continue;
+      const item = el("li", answers.join(", "));
+      const icon = gem(c.name);
+      icon.removeAttribute("aria-hidden");
+      icon.setAttribute("role", "img");
+      icon.setAttribute("aria-label", c.name);
+      item.prepend(icon);
+      list.append(item);
+    }
+    const drop = el("details", "", "glass");
+    drop.append(
+      el("summary", r.q.question),
+      el("p", r.name ? `Your answer: ${r.name}, +${r.points}` : "No answer"),
+      list
+    );
+    app.append(drop);
+  }
+  const legend = el("details", "", "glass legend");
+  const key = keyList();
+  legend.append(
+    el("summary", "How scoring works"),
+    el("p", "Each accepted answer belongs to a rarity tier. The less common the answer, the more points it earns."),
+    key
+  );
+  app.append(legend);
+  const back = el("button", "Back to menu", "back");
+  back.onclick = showMenu;
+  app.append(back);
+}
+
+// Saved progress lives in this browser only.
+const STORE = "rockillion";
+let saved = { days: {} };
+try {
+  const raw = JSON.parse(localStorage.getItem(STORE));
+  if (raw && typeof raw.days === "object") saved = raw;
+} catch {}
+function persist() {
+  try { localStorage.setItem(STORE, JSON.stringify(saved)); } catch {}
+}
+
+const toDate = key => { const [y, m, d] = key.split("-").map(Number); return new Date(y, m - 1, d); };
+const keyOf = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+const dayBefore = key => { const d = toDate(key); d.setDate(d.getDate() - 1); return keyOf(d); };
+
+function streaks() {
+  let best = 0, run = 0, previous = null;
+  for (const key of Object.keys(saved.days).sort()) {
+    run = previous && dayBefore(key) === previous ? run + 1 : 1;
+    best = Math.max(best, run);
+    previous = key;
+  }
+  let current = 0;
+  let key = saved.days[data.date] ? data.date : dayBefore(data.date);
+  while (saved.days[key]) { current++; key = dayBefore(key); }
+  return { current, best };
+}
+
+function keyList() {
+  const list = el("ul");
+  for (const c of data.categories) {
+    const item = el("li", `${c.name}: ${c.points} points`);
+    item.prepend(gem(c.name));
+    list.append(item);
+  }
+  return list;
+}
+
+function menuItem(title, hint, action, primary = false) {
+  const item = el("button", "", primary ? "menu-item primary" : "menu-item");
+  item.type = "button";
+  item.append(el("strong", title), el("span", hint));
+  item.onclick = action;
+  return item;
+}
+
+function infoScreen(title, ...content) {
+  const back = el("button", "Back to menu", "back");
+  back.onclick = showMenu;
+  app.replaceChildren(el("h2", title), ...content, back);
+}
+
+function startRound() {
+  index = 0;
+  results = [];
+  showQuestion();
+}
+
+function viewSaved() {
+  const day = saved.days[data.date];
+  results = day.answers
+    .map(a => ({ ...a, q: data.questions.find(q => q.id === a.id) }))
+    .filter(r => r.q);
+  showResults(true);
+}
+
+function showStats() {
+  const days = Object.values(saved.days);
+  const { current, best } = streaks();
+  const bestDay = days.reduce((top, d) => (!top || d.score > top.score ? d : top), null);
+  const average = days.length ? Math.round(days.reduce((sum, d) => sum + d.score, 0) / days.length) : 0;
+  const rows = [
+    ["Days played", days.length],
+    ["Current streak", current],
+    ["Best streak", best],
+    ["Best score", bestDay ? `${bestDay.score} / ${bestDay.max}` : "None yet"],
+    ["Average score", days.length ? average : "None yet"]
+  ];
+  const grid = el("dl", "", "stats");
+  for (const [label, value] of rows) grid.append(el("dt", label), el("dd", String(value)));
+  const clear = el("button", "Clear saved stats", "back");
+  let sure = false;
+  clear.onclick = () => {
+    if (!sure) { sure = true; clear.textContent = "Click again to confirm"; return; }
+    saved = { days: {} };
+    persist();
+    showStats();
+  };
+  infoScreen("Streak and stats", grid, el("small", "Saved in this browser only."), clear);
+}
+
+function showHowTo() {
+  const steps = el("ol");
+  for (const line of [
+    `Each day has ${data.questions.length} questions about rocks and minerals.`,
+    `You get a short moment to read, then ${ANSWER_SECONDS} seconds to type an answer.`,
+    "Your first accepted answer locks in and scores. A wrong guess costs nothing, so keep trying until time runs out or you skip.",
+    "Rarer answers earn more points. Small typos are forgiven.",
+    "Come back tomorrow for a new set and keep your streak going."
+  ]) steps.append(el("li", line));
+  infoScreen("How to play", steps);
+}
+
+function showMenu() {
+  const played = saved.days[data.date];
+  const { current } = streaks();
+  const tiers = el("div", "", "tiers");
+  Object.keys(SHAPES).forEach(tier => tiers.append(gem(tier)));
+  const playItem = !data.questions.length
+    ? menuItem("No challenge today", `Nothing is scheduled for ${data.date}`, () => {}, true)
+    : played
+      ? menuItem("View today’s results", `You scored ${played.score} / ${played.max}`, viewSaved, true)
+      : menuItem("Play today’s challenge", `${data.questions.length} questions · ${data.date}`, startRound, true);
+  if (!data.questions.length) playItem.disabled = true;
+  app.replaceChildren(
+    tiers,
+    playItem,
+    menuItem("How to play", "The rules in under a minute", showHowTo),
+    menuItem("Scoring key", "What each rarity tier is worth", () =>
+      infoScreen("Scoring key", el("p", "The less common the answer, the more points it earns."), keyList())),
+    menuItem("Streak and stats", current ? `${current}-day streak` : "No streak yet", showStats)
+  );
+}
+
+loadDaily().then(loaded => {
+  data = loaded;
+  showMenu();
+}).catch(err => {
+  app.replaceChildren(el("p", `Could not load: ${err.message}`));
+});
+</script></body></html>
