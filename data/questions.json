@@ -2,48 +2,62 @@
   "questions": [
     {
       "id": "question-001",
-      "question": "Name a mineral with manganese in its formula.",
+      "question": "Name a mineral given as a polymorph example in the 2027 rules.",
       "answers": {
-        "Dirt": [],
+        "Dirt": [
+          "Diamond"
+        ],
         "Quartz": [
-          "Rhodochrosite"
+          "Graphite",
+          "Calcite"
         ],
         "Fluorite": [
-          "Pyrolusite",
-          "Rhodonite"
+          "Aragonite",
+          "Kyanite"
         ],
-        "Diamond": [],
-        "Rockillion": []
+        "Diamond": [
+          "Orthoclase",
+          "Microcline",
+          "Sillimanite"
+        ],
+        "Rockillion": [
+          "Andalusite"
+        ]
       }
     },
     {
       "id": "question-002",
-      "question": "Name a mineral with a Mohs hardness of 2 or less.",
+      "question": "Name a mineral on the 2027 list that crystallizes in the cubic system.",
       "answers": {
         "Dirt": [
-          "Talc"
+          "Pyrite",
+          "Halite"
         ],
         "Quartz": [
-          "Gypsum",
-          "Graphite"
+          "Galena",
+          "Fluorite"
         ],
         "Fluorite": [
-          "Sulfur",
-          "Selenite"
+          "Magnetite",
+          "Diamond",
+          "Garnet",
+          "Almandine"
         ],
         "Diamond": [
-          "Kaolinite",
-          "Alabaster",
-          "Satin Spar"
+          "Sphalerite",
+          "Gold",
+          "Silver",
+          "Copper",
+          "Grossular"
         ],
         "Rockillion": [
-          "Stibnite"
+          "Sodalite"
         ]
       }
     },
     {
       "id": "question-003",
-      "question": "Name a carbonate mineral.",
+      "question": "Name a carbonate mineral on the 2027 list.",
       "answers": {
         "Dirt": [
           "Calcite"
@@ -57,16 +71,17 @@
           "Azurite"
         ],
         "Diamond": [
-          "Rhodochrosite",
-          "Siderite",
-          "Magnesite"
+          "Magnesite",
+          "Rhodochrosite"
         ],
-        "Rockillion": []
+        "Rockillion": [
+          "Siderite"
+        ]
       }
     },
     {
       "id": "question-004",
-      "question": "Name a foliated metamorphic rock.",
+      "question": "Name a foliated metamorphic rock on the 2027 list.",
       "answers": {
         "Dirt": [
           "Slate",
@@ -80,37 +95,38 @@
         ],
         "Diamond": [
           "Mica Schist",
-          "Garnet Schist",
-          "Talc Schist",
-          "Amphibolite"
+          "Garnet Schist"
         ],
-        "Rockillion": []
+        "Rockillion": [
+          "Talc Schist"
+        ]
       }
     },
     {
       "id": "question-005",
-      "question": "Name a coarse-grained igneous rock.",
+      "question": "Name a coarse-grained (phaneritic) igneous rock on the 2027 list.",
       "answers": {
         "Dirt": [
           "Granite"
         ],
         "Quartz": [
-          "Gabbro",
           "Diorite"
         ],
         "Fluorite": [
-          "Pegmatite",
-          "Peridotite"
+          "Gabbro"
         ],
         "Diamond": [
+          "Pegmatite",
           "Syenite"
         ],
-        "Rockillion": []
+        "Rockillion": [
+          "Peridotite"
+        ]
       }
     },
     {
       "id": "question-006",
-      "question": "Name a metamorphic facies.",
+      "question": "Name a metamorphic facies listed in the 2027 rules.",
       "answers": {
         "Dirt": [
           "Greenschist"
@@ -124,15 +140,16 @@
           "Hornfels"
         ],
         "Diamond": [
-          "Granulite",
-          "Zeolite"
+          "Granulite"
         ],
-        "Rockillion": []
+        "Rockillion": [
+          "Zeolite"
+        ]
       }
     },
     {
       "id": "question-007",
-      "question": "Name a primary sedimentary structure.",
+      "question": "Name a primary sedimentary structure listed in the 2027 rules.",
       "answers": {
         "Dirt": [
           "Ripple Marks",
@@ -145,10 +162,11 @@
           "Graded Bedding"
         ],
         "Diamond": [
-          "Plane Bedding",
-          "Fossil Tracks"
+          "Plane Bedding"
         ],
-        "Rockillion": []
+        "Rockillion": [
+          "Fossil Tracks"
+        ]
       }
     }
   ]
