@@ -1,1 +1,15 @@
-
+{
+  "questions": [
+    {
+      "id": "question-001",
+      "question": "Name a mineral containing manganese.",
+      "answers": {
+        "Dirt": [],
+        "Quartz": ["Pyrolusite"],
+        "Fluorite": ["Rhodochrosite"],
+        "Diamond": [],
+        "Rockillion": []
+      }
+    }
+  ]
+}
