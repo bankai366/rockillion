@@ -282,6 +282,185 @@ function bellCurve(score, max) {
   return box;
 }
 
+// One collapsed row per question: the player's answer (if any) and every accepted answer.
+function questionDropdown(q, r) {
+  const list = el("ul");
+  for (const c of data.categories) {
+    const answers = q.answers[c.name] ?? [];
+    if (!answers.length) continue;
+    const item = el("li", answers.join(", "));
+    const icon = gem(c.name);
+    icon.removeAttribute("aria-hidden");
+    icon.setAttribute("role", "img");
+    icon.setAttribute("aria-label", c.name);
+    item.prepend(icon);
+    list.append(item);
+  }
+  const drop = el("details", "", "glass");
+  drop.append(el("summary", q.question));
+  if (r) drop.append(el("p", r.name ? `Your answer: ${r.name}, +${r.points}` : "No answer"));
+  drop.append(list);
+  return drop;
+}
+
+// The share card: a picture and a text version of the day, with no answers in either.
+const TIER_COLORS = { Dirt: "#9a6b45", Quartz: "#ff9ccb", Fluorite: "#2fd07a", Diamond: "#35d5f2", Rockillion: "#ffb400" };
+const TIER_EMOJI = { Dirt: "🟤", Quartz: "🩷", Fluorite: "🟢", Diamond: "💎", Rockillion: "⭐" };
+
+function drawGem(ctx, tier, x, y, size) {
+  const k = size / 24;
+  const at = ([px, py]) => [x + px * k, y + py * k];
+  const trace = points => {
+    ctx.beginPath();
+    points.map(at).forEach(([px, py], i) => (i ? ctx.lineTo(px, py) : ctx.moveTo(px, py)));
+    ctx.closePath();
+  };
+  ctx.lineJoin = "round";
+  if (!tier) {
+    trace(SHAPES.Fluorite.split(" ").map(p => p.split(",").map(Number)));
+    ctx.setLineDash([8, 6]);
+    ctx.strokeStyle = "#7c8a92";
+    ctx.lineWidth = 4;
+    ctx.stroke();
+    ctx.setLineDash([]);
+    return;
+  }
+  const points = SHAPES[tier].split(" ").map(p => p.split(",").map(Number));
+  ctx.save();
+  ctx.shadowColor = "#000a";
+  ctx.shadowBlur = 14;
+  ctx.shadowOffsetY = 6;
+  trace(points);
+  ctx.fillStyle = TIER_COLORS[tier];
+  ctx.fill();
+  ctx.restore();
+  points.forEach((point, i) => {
+    trace([[11, 10], point, points[(i + 1) % points.length]]);
+    ctx.fillStyle = i % 2 ? "#112233" : "#ffffff";
+    ctx.globalAlpha = [0.75, 0.15, 0.5, 0.05, 0.35][i % 5];
+    ctx.fill();
+  });
+  trace(points.map(([px, py]) => [11 + (px - 11) * 0.45, 10 + (py - 10) * 0.45]));
+  ctx.fillStyle = "#ffffff";
+  ctx.globalAlpha = 0.45;
+  ctx.fill();
+  ctx.globalAlpha = 1;
+  trace(points);
+  ctx.strokeStyle = "#ffffffcc";
+  ctx.lineWidth = 3;
+  ctx.stroke();
+}
+
+function shortDate(key) {
+  return toDate(key).toLocaleDateString(undefined, { month: "long", day: "numeric", year: "numeric" });
+}
+
+function drawCard(score, max) {
+  const canvas = document.createElement("canvas");
+  canvas.width = 1080;
+  canvas.height = 640;
+  const ctx = canvas.getContext("2d");
+  const font = "'Segoe UI', system-ui, sans-serif";
+  const back = ctx.createLinearGradient(0, 0, 0, 640);
+  back.addColorStop(0, "#5d676e");
+  back.addColorStop(1, "#14181b");
+  ctx.fillStyle = back;
+  ctx.fillRect(0, 0, 1080, 640);
+  ctx.fillStyle = "#262c30";
+  ctx.fillRect(40, 40, 1000, 560);
+  const sheen = ctx.createLinearGradient(0, 40, 0, 300);
+  sheen.addColorStop(0, "#ffffff2a");
+  sheen.addColorStop(1, "#ffffff00");
+  ctx.fillStyle = sheen;
+  ctx.fillRect(40, 40, 1000, 260);
+  ctx.strokeStyle = "#7c8a92";
+  ctx.lineWidth = 3;
+  ctx.strokeRect(40, 40, 1000, 560);
+
+  ctx.textBaseline = "alphabetic";
+  ctx.fillStyle = "#e8f9ff";
+  ctx.font = `700 60px ${font}`;
+  ctx.textAlign = "left";
+  ctx.fillText("Rockillion", 90, 135);
+  ctx.fillStyle = "#b9c6cc";
+  ctx.font = `400 32px ${font}`;
+  ctx.textAlign = "right";
+  ctx.fillText(shortDate(data.date), 990, 135);
+  ctx.fillStyle = "#7c8a92";
+  ctx.fillRect(90, 165, 900, 2);
+
+  ctx.textAlign = "center";
+  ctx.fillStyle = "#ffffff";
+  ctx.font = `700 130px ${font}`;
+  ctx.fillText(`${score} / ${max}`, 540, 320);
+
+  const size = 110, gap = 28;
+  const startX = (1080 - (results.length * size + (results.length - 1) * gap)) / 2;
+  results.forEach((r, i) => drawGem(ctx, r.tier, startX + i * (size + gap), 380, size));
+
+  ctx.fillStyle = "#b9c6cc";
+  ctx.font = `400 28px ${font}`;
+  ctx.fillText("A daily Science Olympiad rocks and minerals game", 540, 560);
+  return canvas;
+}
+
+function shareText(score, max) {
+  const row = results.map(r => (r.tier ? TIER_EMOJI[r.tier] : "⬛")).join("");
+  return `Rockillion ${shortDate(data.date)}\n${score} / ${max}\n${row}\n${location.origin}${location.pathname}`;
+}
+
+function shareBox(score, max) {
+  const box = el("div", "", "glass share");
+  const canvas = drawCard(score, max);
+  const picture = el("img", "", "share-img");
+  picture.src = canvas.toDataURL("image/png");
+  picture.alt = `Rockillion result card: ${score} out of ${max}`;
+  const status = el("p", "");
+  status.setAttribute("role", "status");
+  const text = shareText(score, max);
+  const row = el("div", "", "share-row");
+
+  const flash = message => { status.textContent = message; };
+  const toBlob = () => new Promise(resolve => canvas.toBlob(resolve, "image/png"));
+
+  if (navigator.share) {
+    const share = el("button", "Share");
+    share.type = "button";
+    share.onclick = async () => {
+      try {
+        const file = new File([await toBlob()], "rockillion.png", { type: "image/png" });
+        if (navigator.canShare?.({ files: [file] })) await navigator.share({ files: [file], text });
+        else await navigator.share({ text });
+      } catch (err) {
+        if (err.name !== "AbortError") flash("Sharing isn’t available here. Try Copy text.");
+      }
+    };
+    row.append(share);
+  }
+  const copy = el("button", "Copy text", "back");
+  copy.type = "button";
+  copy.onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(text);
+      flash("Copied. Paste it anywhere.");
+    } catch {
+      flash("Couldn’t copy automatically. Press and hold the picture to save it instead.");
+    }
+  };
+  const save = el("button", "Save image", "back");
+  save.type = "button";
+  save.onclick = () => {
+    const link = document.createElement("a");
+    link.href = picture.src;
+    link.download = `rockillion-${data.date}.png`;
+    link.click();
+    flash("If nothing downloaded, press and hold the picture to save it.");
+  };
+  row.append(copy, save);
+  box.append(el("h3", "Share your result"), picture, row, status);
+  return box;
+}
+
 function showResults(fromSaved = false) {
   const score = total();
   const max = results.reduce((sum, r) => sum + maxScore(r.q, data.categories), 0);
@@ -303,28 +482,8 @@ function showResults(fromSaved = false) {
     };
     requestAnimationFrame(count);
   }
-  app.append(bellCurve(score, max));
-  for (const r of results) {
-    const list = el("ul");
-    for (const c of data.categories) {
-      const answers = r.q.answers[c.name] ?? [];
-      if (!answers.length) continue;
-      const item = el("li", answers.join(", "));
-      const icon = gem(c.name);
-      icon.removeAttribute("aria-hidden");
-      icon.setAttribute("role", "img");
-      icon.setAttribute("aria-label", c.name);
-      item.prepend(icon);
-      list.append(item);
-    }
-    const drop = el("details", "", "glass");
-    drop.append(
-      el("summary", r.q.question),
-      el("p", r.name ? `Your answer: ${r.name}, +${r.points}` : "No answer"),
-      list
-    );
-    app.append(drop);
-  }
+  app.append(bellCurve(score, max), shareBox(score, max));
+  for (const r of results) app.append(questionDropdown(r.q, r));
   const legend = el("details", "", "glass legend");
   const key = keyList();
   legend.append(
@@ -379,7 +538,8 @@ function keyList() {
 function menuItem(title, hint, action, primary = false) {
   const item = el("button", "", primary ? "menu-item primary" : "menu-item");
   item.type = "button";
-  item.append(el("strong", title), el("span", hint));
+  item.append(el("strong", title));
+  if (hint) item.append(el("span", hint));
   item.onclick = action;
   return item;
 }
@@ -438,7 +598,78 @@ function showHowTo() {
     "Rarer answers earn more points. Small typos are forgiven.",
     "Come back tomorrow for a new set and keep your streak going."
   ]) steps.append(el("li", line));
-  infoScreen("How to play", steps);
+  infoScreen(
+    "How to play", steps,
+    el("h3", "How points work"),
+    el("p", "The less common the answer, the more points it earns."),
+    keyList()
+  );
+}
+
+const prettyDate = key => toDate(key).toLocaleDateString(undefined,
+  { weekday: "long", month: "long", day: "numeric", year: "numeric" });
+const pastDays = () => Object.keys(data.daily).filter(k => k < data.date).sort().reverse();
+
+// A month calendar: days with questions are blue buttons, everything else is greyed out.
+function showArchive(month) {
+  const days = pastDays();
+  if (!days.length) return infoScreen("Archive", el("p", "No past days yet."));
+  const first = days[days.length - 1].slice(0, 7);
+  const last = days[0].slice(0, 7);
+  if (typeof month !== "string" || month < first || month > last) month = last;
+  const [year, number] = month.split("-").map(Number);
+  const shift = n => keyOf(new Date(year, number - 1 + n, 1)).slice(0, 7);
+
+  const head = el("div", "", "cal-head");
+  const prev = el("button", "‹", "back");
+  const next = el("button", "›", "back");
+  prev.type = next.type = "button";
+  prev.setAttribute("aria-label", "Previous month");
+  next.setAttribute("aria-label", "Next month");
+  prev.disabled = month <= first;
+  next.disabled = month >= last;
+  prev.onclick = () => showArchive(shift(-1));
+  next.onclick = () => showArchive(shift(1));
+  head.append(prev, el("strong", new Date(year, number - 1, 1).toLocaleDateString(undefined, { month: "long", year: "numeric" })), next);
+
+  const grid = el("div", "", "cal");
+  for (const name of ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]) {
+    grid.append(el("span", name.slice(0, 1), "cal-day-name"));
+  }
+  for (let i = 0; i < new Date(year, number - 1, 1).getDay(); i++) grid.append(el("span"));
+  for (let d = 1; d <= new Date(year, number, 0).getDate(); d++) {
+    const key = `${month}-${String(d).padStart(2, "0")}`;
+    const open = days.includes(key);
+    const cell = el("button", String(d), open ? "day open" : "day");
+    cell.type = "button";
+    cell.disabled = !open;
+    if (open) {
+      const played = saved.days[key];
+      cell.setAttribute("aria-label", `${prettyDate(key)}, ${played ? "played" : "not played"}`);
+      if (played) cell.classList.add("played");
+      cell.onclick = () => showArchiveDay(key);
+    }
+    grid.append(cell);
+  }
+  const key = el("div", "", "cal-key");
+  for (const [label, style] of [["Not played", "swatch"], ["Played", "swatch played"]]) {
+    const entry = el("span");
+    entry.append(el("i", "", style), label);
+    key.append(entry);
+  }
+  infoScreen("Archive", head, grid, key);
+}
+
+function showArchiveDay(key) {
+  const day = saved.days[key];
+  const questions = data.daily[key].map(id => data.allQuestions.find(q => q.id === id)).filter(Boolean);
+  const drops = questions.map(q => {
+    const a = day?.answers.find(x => x.id === q.id);
+    return questionDropdown(q, a ?? null);
+  });
+  const back = el("button", "Back to archive", "back");
+  back.onclick = () => showArchive(key.slice(0, 7));
+  infoScreen(prettyDate(key), el("p", day ? `You scored ${day.score} / ${day.max}` : "You didn’t play this day."), ...drops, back);
 }
 
 function showMenu() {
@@ -455,9 +686,8 @@ function showMenu() {
   app.replaceChildren(
     tiers,
     playItem,
-    menuItem("How to play", "The rules in under a minute", showHowTo),
-    menuItem("Scoring key", "What each rarity tier is worth", () =>
-      infoScreen("Scoring key", el("p", "The less common the answer, the more points it earns."), keyList())),
+    menuItem("Archive", "", () => showArchive()),
+    menuItem("How to play", "Rules and score system", showHowTo),
     menuItem("Streak and stats", current ? `${current}-day streak` : "No streak yet", showStats)
   );
 }
