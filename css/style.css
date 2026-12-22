@@ -70,3 +70,26 @@ details[open] summary { margin-bottom: .5rem; }
 .stats { display: grid; grid-template-columns: 1fr auto; gap: .4rem 1rem; margin: 0 0 1rem; }
 .stats dt { opacity: .8; }
 .stats dd { margin: 0; font-weight: 600; text-align: right; }
+
+.cal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: .75rem; }
+.cal-head button { margin: 0; padding: .3rem .9rem; }
+.cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: .35rem; margin-bottom: .75rem; }
+.cal-day-name { text-align: center; font-size: .8rem; opacity: .7; }
+.day { position: relative; aspect-ratio: 1; padding: 0; border-radius: 2px; font-weight: 600; text-shadow: none; color: #7f8c92; background: #20272b; border: 1px solid #38434a; box-shadow: none; opacity: 1; }
+.day:disabled { opacity: 1; cursor: default; }
+.day.open { color: #fff; text-shadow: 0 -1px 1px #0348; cursor: pointer; border-color: #8fe3ff; background: linear-gradient(#fff7, #fff1 49%, transparent 50%, #7ef4), var(--accent); box-shadow: inset 0 0 0 1px #fff5, 0 2px 5px #000a; }
+.day .done { position: absolute; right: 3px; bottom: 1px; font-size: .65rem; font-style: normal; }
+small { display: block; }
+.back { display: block; }
+
+.day.open.played, .swatch.played { background: linear-gradient(#0003, transparent 60%), #2a5b70; border-color: #4aa3c4; color: #cdeefa; text-shadow: none; box-shadow: inset 0 2px 4px #0006; }
+.cal-key { display: flex; gap: 1.25rem; margin-bottom: .5rem; font-size: .9rem; }
+.cal-key span { display: flex; align-items: center; gap: .45rem; }
+.swatch { display: inline-block; width: 1.1rem; height: 1.1rem; border-radius: 2px; border: 1px solid #8fe3ff; background: linear-gradient(#fff7, #fff1 49%, transparent 50%, #7ef4), var(--accent); }
+ol { padding-left: 1.4rem; }
+ol li { background: none; border: 0; box-shadow: none; padding: 0 0 0 .2rem; margin-bottom: .5rem; }
+
+.share h3 { margin-top: 0; }
+.share-img { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
+.share-row { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .75rem; }
+.share-row button { margin: 0; }
