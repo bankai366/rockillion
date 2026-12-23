@@ -400,7 +400,10 @@ function drawCard(score, max) {
 
   ctx.fillStyle = "#b9c6cc";
   ctx.font = `400 28px ${font}`;
-  ctx.fillText("A daily Science Olympiad rocks and minerals game", 540, 560);
+  ctx.fillText("A daily Science Olympiad rocks and minerals game", 540, 545);
+  ctx.fillStyle = "#8e9ba2";
+  ctx.font = `400 20px ${font}`;
+  ctx.fillText("Not affiliated with Science Olympiad, Inc.", 540, 580);
   return canvas;
 }
 
@@ -482,7 +485,12 @@ function showResults(fromSaved = false) {
     };
     requestAnimationFrame(count);
   }
-  app.append(bellCurve(score, max), shareBox(score, max));
+  app.append(bellCurve(score, max));
+  try {
+    app.append(shareBox(score, max));
+  } catch (err) {
+    app.append(el("p", `The share card couldn’t be built: ${err.message}`, "glass"));
+  }
   for (const r of results) app.append(questionDropdown(r.q, r));
   const legend = el("details", "", "glass legend");
   const key = keyList();
