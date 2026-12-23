@@ -93,3 +93,9 @@ ol li { background: none; border: 0; box-shadow: none; padding: 0 0 0 .2rem; mar
 .share-img { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
 .share-row { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .75rem; }
 .share-row button { margin: 0; }
+
+.stat { margin-bottom: .75rem; padding: .6rem .9rem; }
+.stat p { margin: .35rem 0; }
+.share h3 { margin: 0 0 .5rem; font-size: 1rem; }
+.share-img { width: 72%; margin: 0 auto; }
+.share-row { justify-content: center; margin-top: .6rem; }
