@@ -237,7 +237,7 @@ function bellCurve(score, max) {
   const ns = "http://www.w3.org/2000/svg";
   const mean = max * TYPICAL_MEAN;
   const spread = max * TYPICAL_SPREAD;
-  const W = 300, H = 130, left = 10, width = 280, base = 105, tall = 85;
+  const W = 300, H = 100, left = 10, width = 280, base = 80, tall = 58;
   const x = value => left + (value / max) * width;
   const y = value => base - tall * Math.exp(-0.5 * ((value - mean) / spread) ** 2);
   const line = (to, from = 0) => {
@@ -270,10 +270,10 @@ function bellCurve(score, max) {
     make("line", { x1: left, x2: W - left, y1: base, y2: base, class: "bell-axis" }),
     label("You", markerX, 10),
     label("Average", x(mean), 22, x(mean) > W - 70 ? "end" : "start"),
-    label("0", left, 122, "start"),
-    label(String(max), W - left, 122, "end")
+    label("0", left, 95, "start"),
+    label(String(max), W - left, 95, "end")
   );
-  const box = el("div", "", "glass");
+  const box = el("div", "", "glass stat");
   box.append(
     svg,
     el("p", `Better than about ${Math.min(99, Math.max(1, percent))}% of players.`),
@@ -413,7 +413,7 @@ function shareText(score, max) {
 }
 
 function shareBox(score, max) {
-  const box = el("div", "", "glass share");
+  const box = el("div", "", "glass stat share");
   const canvas = drawCard(score, max);
   const picture = el("img", "", "share-img");
   picture.src = canvas.toDataURL("image/png");
